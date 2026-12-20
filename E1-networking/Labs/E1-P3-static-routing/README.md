@@ -46,19 +46,20 @@ Test results: see the `evidence/` directory.
 
 | Problem | Root Cause | Solution |
 |---|---|---|
-| Incorrect next hop | To be completed | To be completed |
-| Missing return route | To be completed | To be completed |
+| Incorrect next hop | completed | completed |
+| Missing return route | completed | completed |
+
+
+Sceniario: [troubleshooting.txt](evidence/troubleshooting.txt)
+
 
 ## Results
 
-- [ ] Static routes configured.
-- [ ] End-to-end connectivity verified.
-- [ ] Incorrect next hop diagnosed and fixed.
-- [ ] Missing return route diagnosed and fixed.
+- [x] Static routes configured.
+- [x] End-to-end connectivity verified.
+- [x] Incorrect next hop diagnosed and fixed.
+- [x] Missing return route diagnosed and fixed.
 
-## Key Takeaways
-
-[Briefly describe what I learned about static routing and troubleshooting.]
 
 ## References
 

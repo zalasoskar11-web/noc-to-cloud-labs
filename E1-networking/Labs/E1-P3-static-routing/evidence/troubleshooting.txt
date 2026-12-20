@@ -1,0 +1,242 @@
+SCENARIO 1:
+PC1 cant reach PC2.
+IN PC1:
+
+C:\>ping 192.168.3.1
+
+Pinging 192.168.3.1 with 32 bytes of data:
+
+Request timed out.
+Request timed out.
+Request timed out.
+Request timed out.
+
+Ping statistics for 192.168.3.1:
+    Packets: Sent = 4, Received = 0, Lost = 4 (100% loss),
+
+C:\>tracert 192.168.3.1
+
+Tracing route to 192.168.3.1 over a maximum of 30 hops: 
+
+  1   0 ms      0 ms      0 ms      192.168.1.254
+  2   *         *         *         Request timed out.
+  3   
+Control-C
+^C
+C:\>
+
+
+It means that the packet fails at R1 (192.168.1.254) and is not forwarded further,
+so I check R1.
+
+R1: 
+R1#sh ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - IS-IS, L1 - IS-IS level-1, L2 - IS-IS level-2, ia - IS-IS inter area
+       * - candidate default, U - per-user static route, o - ODR
+       P - periodic downloaded static route
+
+Gateway of last resort is not set
+
+     192.168.1.0/24 is variably subnetted, 2 subnets, 2 masks
+C       192.168.1.0/24 is directly connected, GigabitEthernet0/1
+L       192.168.1.254/32 is directly connected, GigabitEthernet0/1
+S    192.168.3.0/24 [1/0] via 192.168.12.99
+     192.168.12.0/24 is variably subnetted, 2 subnets, 2 masks
+C       192.168.12.0/24 is directly connected, GigabitEthernet0/0
+L       192.168.12.1/32 is directly connected, GigabitEthernet0/0
+
+R1#show ip route 192.168.3.0
+Routing entry for 192.168.3.0/24
+Known via "static", distance 1, metric 0
+  Routing Descriptor Blocks:
+  * 192.168.12.99
+      Route metric is 0, traffic share count is 1
+
+R1#sh ip int br
+Interface              IP-Address      OK? Method Status                Protocol 
+GigabitEthernet0/0     192.168.12.1    YES manual up                    up 
+GigabitEthernet0/1     192.168.1.254   YES manual up                    up 
+GigabitEthernet0/2     unassigned      YES unset  administratively down down 
+Vlan1                  unassigned      YES unset  administratively down down
+R1#
+
+
+Clearly static route is set wrong. This static route should forward to next device IP.
+In this case static need to be 192.168.12.2 255.255.255.0. 
+This simple mistake close communication PC1 PAST R2. And network of PC2.
+
+To fix this:
+no ip route 192.168.3.0 255.255.255.0 192.168.12.99
+(this delets this route)
+
+ip route 192.168.3.0 255.255.255.0 192.168.12.2
+fixes static route
+
+
+Correct pings:
+C:\>tracert 192.168.3.1
+
+Tracing route to 192.168.3.1 over a maximum of 30 hops: 
+
+  1   0 ms      0 ms      0 ms      192.168.1.254
+  2   0 ms      0 ms      0 ms      192.168.12.2
+  3   0 ms      0 ms      0 ms      192.168.13.3
+  4   0 ms      0 ms      0 ms      192.168.3.1
+
+Trace complete.
+
+C:\>ping 192.168.3.1
+
+Pinging 192.168.3.1 with 32 bytes of data:
+
+Reply from 192.168.3.1: bytes=32 time<1ms TTL=125
+Reply from 192.168.3.1: bytes=32 time<1ms TTL=125
+Reply from 192.168.3.1: bytes=32 time<1ms TTL=125
+Reply from 192.168.3.1: bytes=32 time<1ms TTL=125
+
+Ping statistics for 192.168.3.1:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+C:\>
+
+
+
+
+
+
+
+SCENARIO2:
+Objective: Find a routing problem where the request reaches its destination,
+ but the response cannot return to the source.
+
+
+PC1:
+C:\>ping 192.168.3.1
+
+Pinging 192.168.3.1 with 32 bytes of data:
+
+Request timed out.
+Request timed out.
+Request timed out.
+Request timed out.
+
+Ping statistics for 192.168.3.1:
+    Packets: Sent = 4, Received = 0, Lost = 4 (100% loss),
+
+C:\>tracert 192.168.3.1
+
+Tracing route to 192.168.3.1 over a maximum of 30 hops: 
+
+  1   0 ms      0 ms      0 ms      192.168.1.254
+  2   *         *         *         Request timed out.
+  3   *         *         *         Request timed out.
+  4   
+Control-C
+^C
+C:\>
+
+
+R1:
+R1#sh ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - IS-IS, L1 - IS-IS level-1, L2 - IS-IS level-2, ia - IS-IS inter area
+       * - candidate default, U - per-user static route, o - ODR
+       P - periodic downloaded static route
+
+Gateway of last resort is not set
+
+     192.168.1.0/24 is variably subnetted, 2 subnets, 2 masks
+C       192.168.1.0/24 is directly connected, GigabitEthernet0/1
+L       192.168.1.254/32 is directly connected, GigabitEthernet0/1
+S    192.168.3.0/24 [1/0] via 192.168.12.2
+     192.168.12.0/24 is variably subnetted, 2 subnets, 2 masks
+C       192.168.12.0/24 is directly connected, GigabitEthernet0/0
+L       192.168.12.1/32 is directly connected, GigabitEthernet0/0
+
+R1#
+
+
+R2:
+R2(config)#do sh ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - IS-IS, L1 - IS-IS level-1, L2 - IS-IS level-2, ia - IS-IS inter area
+       * - candidate default, U - per-user static route, o - ODR
+       P - periodic downloaded static route
+
+Gateway of last resort is not set
+
+S    192.168.1.0/24 is directly connected, GigabitEthernet0/1
+S    192.168.3.0/24 [1/0] via 192.168.13.3
+     192.168.12.0/24 is variably subnetted, 2 subnets, 2 masks
+C       192.168.12.0/24 is directly connected, GigabitEthernet0/0
+L       192.168.12.2/32 is directly connected, GigabitEthernet0/0
+     192.168.13.0/24 is variably subnetted, 2 subnets, 2 masks
+C       192.168.13.0/24 is directly connected, GigabitEthernet0/1
+L       192.168.13.2/32 is directly connected, GigabitEthernet0/1
+
+R2(config)#
+
+R3:
+R3#sh ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - IS-IS, L1 - IS-IS level-1, L2 - IS-IS level-2, ia - IS-IS inter area
+       * - candidate default, U - per-user static route, o - ODR
+       P - periodic downloaded static route
+
+Gateway of last resort is not set
+
+S    192.168.1.0/24 [1/0] via 192.168.13.2
+     192.168.3.0/24 is variably subnetted, 2 subnets, 2 masks
+C       192.168.3.0/24 is directly connected, GigabitEthernet0/1
+L       192.168.3.254/32 is directly connected, GigabitEthernet0/1
+     192.168.13.0/24 is variably subnetted, 2 subnets, 2 masks
+C       192.168.13.0/24 is directly connected, GigabitEthernet0/0
+L       192.168.13.3/32 is directly connected, GigabitEthernet0/0
+
+R3#
+
+
+
+The problem in this case is static route on R2.
+1. PC1 Reach PC2 But PC2 Reply dont.
+2. Ping send Request and need Reply for communication, otherwise it fails.
+3. R2 is the problem.
+4. My evidence is R2, wrong conf on static route.
+5. I would fix this by undoing wrong static route and set a new one
+    R2(config)#no ip route 192.168.1.0 255.255.255.0 g0/1
+    R2(config)#ip route 192.168.1.0 255.255.255.0 192.168.12.1
+
+
+Important:
+A traceroute timeout does not necessarily mean the original packet never reached that router.
+
+### Packet Path Analysis
+
+The routing tables showed that the forward path from PC1
+to PC2 was correctly configured.
+
+R1 forwarded traffic to R2, R2 forwarded traffic to R3,
+and R3 had a directly connected route to PC2's network.
+
+The return route on R2 was incorrect. Traffic destined
+for 192.168.1.0/24 was forwarded through G0/1 instead
+of G0/0.
+
+Packet Tracer Simulation Mode confirmed that the ICMP
+Echo Request reached PC2, but the Echo Reply failed
+during return routing at R2.
