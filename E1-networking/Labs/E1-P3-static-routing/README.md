@@ -17,7 +17,9 @@
 
 ![Network topology](assets/topology.png)
 
-Working Packet Tracer baseline: [Finished Configuring Static Routes.pkt](topology/Finished%20Configuring%20Static%20Routes.pkt)
+Packet Tracer baseline: [Configuring Static Routes.pkt](topology/Configuring%20Static%20Routes.pkt)
+
+**Note:** This baseline file is the replacement copy sourced from `Finished Configuring Static Routes.pkt`. Open it in Packet Tracer and verify the topology and PC1 ↔ PC2 connectivity before treating it as the final known-good baseline.
 
 ## Configuration
 
