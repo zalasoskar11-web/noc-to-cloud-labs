@@ -44,14 +44,4 @@ Opisz najważniejsze kroki. Wklej tylko istotne i zanonimizowane komendy/fragmen
 - [ ] Wysłane do mentora (dla ważnego labu/bramki)
 
 
-Syntax	Result
 
-"#"           Title	Main heading
-
-"##"          Subtitle	Smaller heading
-
-"**text**"   	Bold text
-
-"-"           item	Bullet point
-
-"`command`"  	command
