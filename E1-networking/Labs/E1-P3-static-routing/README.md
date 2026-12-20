@@ -17,7 +17,9 @@
 
 ![Network topology](assets/topology.png)
 
-Packet Tracer file: `topology/static-routing.pkt`
+Packet Tracer baseline: [Configuring Static Routes.pkt](topology/Configuring%20Static%20Routes.pkt)
+
+**Note:** This baseline file is the replacement copy sourced from `Finished Configuring Static Routes.pkt`. Open it in Packet Tracer and verify the topology and PC1 ↔ PC2 connectivity before treating it as the final known-good baseline.
 
 ## Configuration
 
@@ -42,27 +44,27 @@ traceroute
 
 Test results: see the `evidence/` directory.
 
-## Troubleshooting
+## Troubleshooting Scenarios
 
-| Problem | Root Cause | Solution |
+| Scenario | Fault | Result |
 |---|---|---|
-| Incorrect next hop | completed | completed |
-| Missing return route | completed | completed |
+| Scenario 1 | Incorrect next-hop on R1 | Diagnosed and fixed |
+| Scenario 2 | Incorrect return route on R2 (wrong exit interface) | Diagnosed and fixed |
 
+Packet Tracer files:
+- [Scenario 1 – Incorrect next-hop](scenarios/Scenario1%20Configuring%20Static%20Routes.pkt)
+- [Scenario 2 – Incorrect return route](scenarios/Scenario2%20Configuring%20Static%20Routes.pkt)
 
-Sceniario: [troubleshooting.txt](evidence/troubleshooting.txt)
-
+Full investigation notes: [troubleshooting.txt](evidence/troubleshooting.txt)
 
 ## Results
 
 - [x] Static routes configured.
 - [x] End-to-end connectivity verified.
-- [x] Incorrect next hop diagnosed and fixed.
-- [x] Missing return route diagnosed and fixed.
-
+- [x] Incorrect next-hop diagnosed and fixed.
+- [x] Incorrect return route diagnosed and fixed.
 
 ## References
 
 - Jeremy's IT Lab – CCNA Day 11: Static Routing.
 - Cisco IOS documentation.
-
