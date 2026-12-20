@@ -15,7 +15,7 @@
 
 ## Topology
 
-![Network topology](noc-to-cloud-labs\E1-networking\labs\E1-P3-static-routing\assets\topology.png)
+![Network topology](assets/topology.png)
 
 Packet Tracer file: `topology/static-routing.pkt`
 

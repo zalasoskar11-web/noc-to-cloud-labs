@@ -33,8 +33,6 @@ noc-to-cloud-labs/
 ├── README.md
 │
 ├── E1-networking/
-│   ├── README.md
-│   ├── LAB_TEMPLATE.md
 │   └── labs/
 │
 ├── E2-systems/
