@@ -10,54 +10,9 @@ The main objective is to develop practical skills in network administration, Lin
 
 I focus on understanding how technologies work, configuring real environments, identifying problems and documenting their solutions.
 
-## Learning Roadmap
+## Networking labs
 
-[View the interactive roadmap and portfolio milestones](https://zalasoskar11-web.github.io/noc-to-cloud-labs/roadmap.html)
-
-My learning path is divided into eight stages:
-
-| Stage | Subject | Status |
-|---|---|---|
-| E1 | Networking Fundamentals and Troubleshooting | In progress |
-| E2 | Linux and Windows Administration | Not started |
-| E3 | NOC Operations and Monitoring | Not started |
-| E4 | Automation and Scripting | Not started |
-| E5 | Docker and Containerization | Not started |
-| E6 | AWS Cloud Fundamentals | Not started |
-| E7 | Terraform and Infrastructure as Code | Not started |
-| E8 | Portfolio and Job Preparation | Not started |
-
-## Repository Structure
-
-```text
-noc-to-cloud-labs/
-│
-├── README.md
-│
-├── E1-networking/
-│   └── labs/
-│
-├── E2-systems/
-│   └── labs/
-│
-├── E3-noc-operations/
-│   └── labs/
-│
-├── E4-automation/
-│   └── labs/
-│
-├── E5-containers/
-│   └── labs/
-│
-├── E6-aws/
-│   └── labs/
-│
-├── E7-terraform/
-│   └── labs/
-│
-└── E8-portfolio/
-    └── projects/
-```
+[E1-P3 · Static routing](E1-networking/Labs/E1-P3-static-routing/README.md) covers a three-router topology, connectivity tests and two routing faults.
 
 ## My Learning Approach
 
