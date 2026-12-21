@@ -1,0 +1,2923 @@
+<!DOCTYPE html>
+<html lang="pl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOC → Cloud Engineer — Roadmapa praktyczna v5.0</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { transition: background-color 0.2s ease, color 0.2s ease; }
+
+    /* Niestandardowy checkbox */
+    .custom-checkbox {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 1.25rem;
+      height: 1.25rem;
+      min-width: 1.25rem;
+      border-radius: 0.375rem;
+      border: 2px solid #64748b;
+      background-color: transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease-in-out;
+      margin-top: 0.125rem;
+    }
+    .custom-checkbox:hover { border-color: #38bdf8; }
+    .custom-checkbox:checked {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='white'%3E%3Cpath fill-rule='evenodd' d='M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z' clip-rule='evenodd'/%3E%3C/svg%3E");
+      background-size: 85% 85%;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+    .custom-checkbox.lecture:checked { background-color: #06b6d4; border-color: #06b6d4; }
+    .custom-checkbox.pt:checked      { background-color: #f59e0b; border-color: #f59e0b; }
+    .custom-checkbox.linux:checked   { background-color: #10b981; border-color: #10b981; }
+    .custom-checkbox.cloud:checked   { background-color: #6366f1; border-color: #6366f1; }
+    .custom-checkbox.gate:checked    { background-color: #8b5cf6; border-color: #8b5cf6; }
+
+    /* Akordeon */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 1fr;
+      transition: grid-template-rows 0.25s ease-out;
+    }
+    .accordion-content.collapsed { grid-template-rows: 0fr; }
+    .accordion-inner { overflow: hidden; }
+
+    /* Scrollbar */
+    .cmd-scroll::-webkit-scrollbar { height: 6px; width: 6px; }
+    .cmd-scroll::-webkit-scrollbar-track { background: transparent; }
+    .cmd-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
+
+    /* Toast */
+    @keyframes slideUp {
+      from { transform: translateY(14px); opacity: 0; }
+      to   { transform: translateY(0); opacity: 1; }
+    }
+    .toast-enter { animation: slideUp 0.2s ease-out forwards; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen font-sans antialiased">
+
+  <!-- Sticky nagłówek -->
+  <header class="sticky top-0 z-30 border-b border-slate-200 dark:border-slate-800/80 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <!-- Wiersz 1: Tytuł + Przyciski -->
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 via-blue-600 to-indigo-600 flex items-center justify-center shadow-lg shadow-cyan-500/20 shrink-0">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-base sm:text-xl font-bold tracking-tight leading-tight">
+                NOC → Cloud Engineer — Roadmapa
+              </h1>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-indigo-100 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-500/30">
+                v5.0 — NOC-first
+              </span>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400">
+              Sieci + Linux/Windows + Zabbix/NOC + automatyzacja + Docker + AWS + Terraform/CI/CD
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <button id="btnOpenCheats" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg border border-indigo-200 dark:border-indigo-500/40 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition cursor-pointer" title="Ściągawki: Sieć → Chmura, Ubuntu vs RHEL, 5 Talii Anki">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+            Ściągi
+          </button>
+          <button id="btnOpenAnki" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg border border-amber-200 dark:border-amber-500/40 bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-900/60 transition cursor-pointer" title="Zeszyt Moje Błędy z eksportem CSV do Anki">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+            </svg>
+            Moje Błędy (<span id="ankiCountBadge">0</span>)
+          </button>
+          <button id="btnExport" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition cursor-pointer" title="Eksportuj postęp do JSON">
+            <svg class="w-3.5 h-3.5 text-cyan-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            Eksport JSON
+          </button>
+          <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition cursor-pointer" title="Importuj JSON (v1, v2, v3 lub v4)">
+            <svg class="w-3.5 h-3.5 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+            </svg>
+            Import JSON
+            <input id="inputImport" type="file" accept=".json,application/json" class="hidden" />
+          </label>
+          <button id="btnReset" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium rounded-lg border border-rose-200 dark:border-rose-900/60 bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-900/50 transition cursor-pointer" title="Resetuj postęp">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+            </svg>
+            Reset
+          </button>
+          <button id="btnTheme" type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition cursor-pointer" aria-label="Przełącz motyw" title="Przełącz motyw">
+            <svg class="w-4 h-4 text-amber-400 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <svg class="w-4 h-4 text-slate-600 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Wiersz 2: Główny pasek postępu + pigułki E1-E8 -->
+      <div class="mt-3 flex flex-col md:flex-row md:items-center gap-3">
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center justify-between text-xs mb-1">
+            <span class="font-semibold text-slate-700 dark:text-slate-200">Postęp całkowity</span>
+            <div class="flex items-center gap-2 font-mono text-xs">
+              <span id="totalCounter" class="text-slate-500 dark:text-slate-400">0 / 0</span>
+              <span id="totalPercent" class="font-bold text-cyan-600 dark:text-cyan-400">0%</span>
+            </div>
+          </div>
+          <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+            <div id="totalBar" class="h-full bg-gradient-to-r from-cyan-500 via-indigo-500 to-emerald-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
+          </div>
+        </div>
+        <!-- Szybkie skoki E1–E8 -->
+        <nav id="stagePills" class="flex flex-wrap items-center gap-1 shrink-0" aria-label="Skocz do etapu"></nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-5">
+
+    <!-- Materiały pomocnicze: katalog kursów na samej górze -->
+    <section class="rounded-2xl border border-indigo-200/70 dark:border-indigo-800/60 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
+      <button id="btnToggleResources" type="button" class="w-full px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-indigo-50/50 dark:hover:bg-slate-800/50 transition cursor-pointer" title="Pokaż lub ukryj katalog kursów">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-indigo-100 dark:bg-indigo-500/20 flex items-center justify-center text-indigo-600 dark:text-indigo-300 shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h2 class="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-100">
+              Materiały i dokumentacja — oficjalne źródła oraz laboratoria
+            </h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">
+              Źródła przypisane do etapów: dokumentacja producentów, Zabbix, Microsoft, AWS, Terraform i przykładowe ogłoszenia NOC. Kliknij, aby rozwinąć katalog.
+            </p>
+          </div>
+        </div>
+        <svg id="resourcesChevron" class="w-5 h-5 text-slate-400 transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+      </button>
+      <div id="resourcesContent" class="accordion-content collapsed">
+        <div class="accordion-inner">
+          <div id="resourcesList" class="px-4 sm:px-5 pb-5 pt-3 border-t border-slate-100 dark:border-slate-800 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[70vh] overflow-y-auto cmd-scroll overscroll-contain"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="rounded-2xl border border-cyan-200/70 dark:border-cyan-800/60 bg-white dark:bg-slate-900 p-4 sm:p-5 shadow-sm space-y-3" aria-label="Założenia roadmapy">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base font-bold text-slate-900 dark:text-white">Jak korzystać z tej roadmapy</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Plan jest sekwencyjny, ale nie jest kursem do odhaczenia. Każdy etap kończy się praktyczną bramką.</p>
+        </div>
+        <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-cyan-50 text-cyan-800 border border-cyan-200 dark:bg-cyan-950/40 dark:text-cyan-200 dark:border-cyan-800">Cel pośredni: NOC L1</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-3">
+          <div class="text-xs font-bold text-slate-800 dark:text-slate-100">1. Pierwsza praca</div>
+          <p class="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">Po E3 zacznij aplikować na NOC L1, Monitoring Operator, IT Operations i Network Support. Nie czekaj, aż poznasz Terraform i AWS.</p>
+        </div>
+        <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-3">
+          <div class="text-xs font-bold text-slate-800 dark:text-slate-100">2. Rytm tygodnia</div>
+          <p class="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">Celuj w 7–9 h: 2–3 dłuższe bloki labowe, dokumentacja podczas rozwiązywania problemów, krótka powtórka Anki i jeden wpis do dziennika błędów. Trzy razy w tygodniu poświęć 10–15 min na dokumentację/angielski techniczny i opowiedz na głos diagnozę.</p>
+        </div>
+        <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-3">
+          <div class="text-xs font-bold text-slate-800 dark:text-slate-100">3. Warunek zaliczenia</div>
+          <p class="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">Wykonaj bez tutoriala, zepsuj kontrolowanie, zdiagnozuj, napraw, udokumentuj. Gdy nie potrafisz — wróć do labu, nie dokładaj kolejnych technologii.</p>
+        </div>
+      </div>
+      <div class="text-xs leading-relaxed text-slate-500 dark:text-slate-400">Orientacyjna całość: 10–16 miesięcy przy regularnych 7–9 h tygodniowo. Tempo zwalniaj w czasie sesji. NOC-ready to próg rozpoczęcia rekrutacji, nie gwarancja oferty ani poziom samodzielnego inżyniera.</div>
+    </section>
+
+    <!-- 5 Mini-kart postępu kategorii -->
+    <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3" aria-label="Podsumowanie kategorii">
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3.5 shadow-sm">
+        <div class="flex items-center justify-between mb-1.5">
+          <div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-cyan-500"></span><h2 class="text-xs font-semibold">Teoria / dokumentacja</h2></div>
+          <span id="cat-lecture-pct" class="font-mono text-[11px] font-bold text-cyan-600 dark:text-cyan-400">0%</span>
+        </div>
+        <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden mb-1"><div id="cat-lecture-bar" class="h-full bg-cyan-500 rounded-full transition-all duration-300" style="width:0%"></div></div>
+        <p id="cat-lecture-cnt" class="text-[11px] font-mono text-slate-500 dark:text-slate-400">0 / 0</p>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3.5 shadow-sm">
+        <div class="flex items-center justify-between mb-1.5">
+          <div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-500"></span><h2 class="text-xs font-semibold">Laby sieciowe</h2></div>
+          <span id="cat-pt-pct" class="font-mono text-[11px] font-bold text-amber-600 dark:text-amber-400">0%</span>
+        </div>
+        <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden mb-1"><div id="cat-pt-bar" class="h-full bg-amber-500 rounded-full transition-all duration-300" style="width:0%"></div></div>
+        <p id="cat-pt-cnt" class="text-[11px] font-mono text-slate-500 dark:text-slate-400">0 / 0</p>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3.5 shadow-sm">
+        <div class="flex items-center justify-between mb-1.5">
+          <div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span><h2 class="text-xs font-semibold">Systemy / NOC / skrypty</h2></div>
+          <span id="cat-linux-pct" class="font-mono text-[11px] font-bold text-emerald-600 dark:text-emerald-400">0%</span>
+        </div>
+        <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden mb-1"><div id="cat-linux-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width:0%"></div></div>
+        <p id="cat-linux-cnt" class="text-[11px] font-mono text-slate-500 dark:text-slate-400">0 / 0</p>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3.5 shadow-sm">
+        <div class="flex items-center justify-between mb-1.5">
+          <div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-indigo-500"></span><h2 class="text-xs font-semibold">Cloud / Docker / IaC</h2></div>
+          <span id="cat-cloud-pct" class="font-mono text-[11px] font-bold text-indigo-600 dark:text-indigo-400">0%</span>
+        </div>
+        <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden mb-1"><div id="cat-cloud-bar" class="h-full bg-indigo-500 rounded-full transition-all duration-300" style="width:0%"></div></div>
+        <p id="cat-cloud-cnt" class="text-[11px] font-mono text-slate-500 dark:text-slate-400">0 / 0</p>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3.5 shadow-sm">
+        <div class="flex items-center justify-between mb-1.5">
+          <div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-violet-500"></span><h2 class="text-xs font-semibold">Bramki kontrolne</h2></div>
+          <span id="cat-gate-pct" class="font-mono text-[11px] font-bold text-violet-600 dark:text-violet-400">0%</span>
+        </div>
+        <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden mb-1"><div id="cat-gate-bar" class="h-full bg-violet-500 rounded-full transition-all duration-300" style="width:0%"></div></div>
+        <p id="cat-gate-cnt" class="text-[11px] font-mono text-slate-500 dark:text-slate-400">0 / 0</p>
+      </div>
+    </section>
+
+    <!-- Wybór toru + Filtry + Wyszukiwarka -->
+    <section class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-sm space-y-3">
+      <!-- Tory -->
+      <div class="flex flex-wrap items-center gap-1.5" id="trackGroup" role="group" aria-label="Wybierz tor">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1">Tor:</span>
+        <button data-track="all" class="track-btn px-3 py-1 rounded-lg text-xs font-semibold transition cursor-pointer">Wszystkie E1–E8</button>
+        <button data-track="network" class="track-btn px-3 py-1 rounded-lg text-xs font-medium transition cursor-pointer">Sieci</button>
+        <button data-track="systems" class="track-btn px-3 py-1 rounded-lg text-xs font-medium transition cursor-pointer">Linux / Windows</button>
+        <button data-track="noc" class="track-btn px-3 py-1 rounded-lg text-xs font-medium transition cursor-pointer">NOC Ops (E3)</button>
+        <button data-track="automation" class="track-btn px-3 py-1 rounded-lg text-xs font-medium transition cursor-pointer">Automatyzacja</button>
+        <button data-track="containers" class="track-btn px-3 py-1 rounded-lg text-xs font-medium transition cursor-pointer">Docker</button>
+        <button data-track="aws" class="track-btn px-3 py-1 rounded-lg text-xs font-medium transition cursor-pointer">AWS</button>
+        <button data-track="iac" class="track-btn px-3 py-1 rounded-lg text-xs font-medium transition cursor-pointer">Terraform / CI/CD</button>
+        <button data-track="career" class="track-btn px-3 py-1 rounded-lg text-xs font-medium transition cursor-pointer">Portfolio / rekrutacja</button>
+      </div>
+
+      <!-- Filtry + Szukajka -->
+      <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
+        <div id="filterGroup" class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filtruj typ">
+          <button data-filter="all" class="filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition cursor-pointer">Wszystkie</button>
+          <button data-filter="lecture" class="filter-btn px-2.5 py-1 rounded-lg text-xs font-medium transition cursor-pointer">Teoria / dokumentacja</button>
+          <button data-filter="pt" class="filter-btn px-2.5 py-1 rounded-lg text-xs font-medium transition cursor-pointer">Laby sieciowe</button>
+          <button data-filter="linux" class="filter-btn px-2.5 py-1 rounded-lg text-xs font-medium transition cursor-pointer">Systemy / skrypty</button>
+          <button data-filter="noc" class="filter-btn px-2.5 py-1 rounded-lg text-xs font-medium transition cursor-pointer">★ Praktyka NOC</button>
+          <button data-filter="cloud" class="filter-btn px-2.5 py-1 rounded-lg text-xs font-medium transition cursor-pointer">Docker / Cloud / IaC</button>
+          <button data-filter="priority" class="filter-btn px-2.5 py-1 rounded-lg text-xs font-medium transition cursor-pointer">Priorytet</button>
+          <button data-filter="todo" class="filter-btn px-2.5 py-1 rounded-lg text-xs font-medium transition cursor-pointer">Do zrobienia</button>
+          <button data-filter="done" class="filter-btn px-2.5 py-1 rounded-lg text-xs font-medium transition cursor-pointer">Ukończone</button>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+          <div class="relative flex-1 sm:w-64">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <input id="searchInput" type="text" placeholder="Szukaj (np. SNMP, Zabbix, timeout, SSM, Terraform)..." class="w-full pl-9 pr-8 py-1.5 text-xs sm:text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-cyan-500/50 transition" />
+            <button id="btnClearSearch" type="button" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer" aria-label="Wyczyść">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+          <button id="btnToggleAll" type="button" class="px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition whitespace-nowrap cursor-pointer">
+            Zwiń wszystkie
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kontener na 8 Etapów -->
+    <div id="stagesContainer" class="space-y-5"></div>
+
+    <!-- Empty state -->
+    <div id="emptyState" class="hidden rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-10 text-center">
+      <p class="text-slate-500 dark:text-slate-400 text-sm">Brak pozycji pasujących do wybranych filtrów, toru lub wyszukiwania.</p>
+      <button id="btnResetFilters" type="button" class="mt-3 px-4 py-1.5 text-xs font-semibold rounded-lg bg-cyan-500 text-white hover:bg-cyan-600 transition cursor-pointer">
+        Pokaż wszystkie etapy (E1–E8)
+      </button>
+    </div>
+
+    <!-- Baner informacyjny po migracji / nowości v3 (niżej, żeby nie zasłaniał planu) -->
+    <div id="upgradeBanner" class="rounded-2xl border border-cyan-200 dark:border-cyan-800/50 bg-cyan-50/70 dark:bg-cyan-950/25 px-4 py-3 flex items-start justify-between gap-3">
+      <div class="text-xs leading-relaxed text-cyan-900 dark:text-cyan-100">
+        <span class="font-bold">✨ v5.0 — przebudowa NOC-first:</span>
+        kolejność jest teraz podporządkowana pierwszej pracy w NOC i późniejszemu przejściu do Cloud Engineering. E1–E2 budują sieci i administrację, a <strong>E3 to bramka NOC L1 Ready</strong> — po jej zaliczeniu zaczynasz aplikować, nie czekasz na AWS. E4–E8 rozwijają automatyzację, Docker, AWS, Terraform i portfolio.<br>
+        <span class="font-semibold">Realistyczne tempo:</span> około <strong>7–9 godzin tygodniowo</strong>; całość orientacyjnie <strong>10–16 miesięcy</strong> zależnie od tempa, semestru i wcześniejszej praktyki. NOC-ready po E3 to zwykle kilka miesięcy konsekwentnej pracy — nie gwarancja zatrudnienia.<br>
+        <span class="font-semibold">Reguła zaliczania:</span> kurs obejrzany ≠ umiejętność. Kluczowy temat zaliczasz po samodzielnym wykonaniu, diagnozie kontrolowanej awarii i wyjaśnieniu rozwiązania. Celuj w 70% praktyki, 20% dokumentacji/teorii i 10% Anki/powtórek.<br>
+        <span class="font-semibold">Ważne:</span> NOC oznacza monitoring i ciągłość usług, a nie SOC/threat hunting. Sprawdź, czy akceptujesz dyżury i zmianowość. Budżet AWS jest alertem, nie twardym limitem — kończ każdy płatny lab pełnym cleanupem.
+      </div>
+      <button id="btnDismissBanner" type="button" class="shrink-0 p-1 rounded-md text-cyan-700 dark:text-cyan-300 hover:bg-cyan-200/50 dark:hover:bg-cyan-900/50 cursor-pointer" aria-label="Zamknij baner">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <!-- Sekcja zwijana: Celowo pominięte & odchudzenie -->
+    <section class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
+      <button id="btnToggleSkipped" type="button" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50 dark:hover:bg-slate-800/50 transition cursor-pointer">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 dark:text-slate-400">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-slate-700 dark:text-slate-200">
+              Zakres świadomie ograniczony — czego nie robić na tym etapie
+            </h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">
+              Lista tematów odłożonych, aby nie rozpraszać się poza celem NOC → Cloud Engineering
+            </p>
+          </div>
+        </div>
+        <svg id="skippedChevron" class="w-5 h-5 text-slate-400 transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+      </button>
+      <div id="skippedContent" class="accordion-content collapsed">
+        <div class="accordion-inner">
+          <div class="px-5 pb-5 pt-2 border-t border-slate-100 dark:border-slate-800">
+            <ul id="skippedList" class="space-y-2.5 mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center text-xs text-slate-400 dark:text-slate-500">
+    Postęp, notatki oraz zeszyt fiszek „Moje Błędy” zapisują się lokalnie w przeglądarce (<code class="font-mono">localStorage</code>).
+    Eksportuj JSON przed aktualizacją przeglądarki lub zmianą komputera. Starszy postęp można zaimportować, ale nowe zadania mają inne identyfikatory — stare odhaczenia nie będą mapowane jeden do jednego.
+  </footer>
+
+  <!-- MODAL: Ściągi (Tłumacz Sieć->Chmura, Ubuntu vs RHEL, 5 Talii Anki & AI) -->
+  <div id="cheatsModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-950/75 backdrop-blur-sm">
+    <div class="w-full max-w-4xl max-h-[88vh] flex flex-col rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+        <h3 class="text-base sm:text-lg font-bold">Ściągi Inżynierskie & Zasady Nauki</h3>
+        <button id="btnCloseCheats" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 cursor-pointer" aria-label="Zamknij">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="px-5 pt-3 flex flex-wrap gap-1.5 border-b border-slate-100 dark:border-slate-800 pb-3">
+        <button data-cheat-tab="cloudmap" class="cheat-tab px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">Sieci i NOC → Cloud</button>
+        <button data-cheat-tab="distros" class="cheat-tab px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer">Ściąga diagnostyczna Linux/Windows</button>
+        <button data-cheat-tab="anki" class="cheat-tab px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer">Anki, Moje Błędy i AI</button>
+      </div>
+      <div id="cheatsBody" class="p-5 overflow-y-auto cmd-scroll text-xs sm:text-sm space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: Moje Błędy -> Anki CSV -->
+  <div id="ankiModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-950/75 backdrop-blur-sm">
+    <div class="w-full max-w-3xl max-h-[88vh] flex flex-col rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold">Zeszyt „Moje Błędy” → Fiszki Anki</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Utknąłeś na labie przez 20 minut? Zapisz jedną fiszkę (symptom → przyczyna/rozwiązanie) i wyeksportuj CSV do Anki.</p>
+        </div>
+        <button id="btnCloseAnki" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 cursor-pointer" aria-label="Zamknij">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-5 overflow-y-auto cmd-scroll space-y-4">
+        <form id="ankiForm" class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 p-4 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <select id="ankiDeck" class="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-xs">
+              <option value="Moje Błędy">Talia: Moje Błędy</option>
+              <option value="Diagnostyka NOC">Talia: Diagnostyka NOC</option>
+              <option value="Sieć i Cloud">Talia: Sieć i Cloud</option>
+              <option value="Narzędzia Ops">Talia: Narzędzia Linux/PowerShell</option>
+              <option value="AWS i Terraform">Talia: AWS i Terraform</option>
+            </select>
+            <input id="ankiFront" type="text" required placeholder="Przód (pytanie / komunikat błędu)..." class="sm:col-span-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-xs" />
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="ankiBack" type="text" required placeholder="Tył (przyczyna / komenda / rozwiązanie)..." class="flex-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-xs" />
+            <button type="submit" class="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold transition cursor-pointer shrink-0">+ Dodaj fiszkę</button>
+          </div>
+        </form>
+
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">Zapisane fiszki (<span id="ankiListCount">0</span>)</span>
+          <div class="flex gap-2">
+            <button id="btnSeedAnki" type="button" class="px-3 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
+              + Załaduj 4 przykłady startowe
+            </button>
+            <button id="btnExportAnkiCsv" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white transition cursor-pointer">
+              Eksportuj CSV do Anki
+            </button>
+          </div>
+        </div>
+        <div id="ankiCardsList" class="space-y-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Potwierdzenie resetu -->
+  <div id="resetModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 shadow-2xl">
+      <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Zresetować cały postęp?</h3>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mb-5">
+        Usunie to wszystkie odhaczenia, notatki i zapisane fiszki z przeglądarki. Najpierw rozważ przycisk <strong>Eksport JSON</strong>.
+      </p>
+      <div class="flex justify-end gap-2">
+        <button id="btnCancelReset" type="button" class="px-4 py-2 text-sm font-medium rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">Anuluj</button>
+        <button id="btnConfirmReset" type="button" class="px-4 py-2 text-sm font-semibold rounded-lg bg-rose-600 hover:bg-rose-700 text-white cursor-pointer">Tak, zresetuj</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    // =========================================================
+    // DANE: 8 ETAPÓW ROADMAPY NOC → CLOUD ENGINEERING
+    // =========================================================
+    const CHECKLIST_DATA = [
+      {
+            "id": "stage-1",
+            "short": "E1",
+            "track": "network",
+            "title": "ETAP 1: Sieci — fundamenty i diagnostyka TCP/IP",
+            "subtitle": "4–6 tygodni • ok. 35–45 h",
+            "objective": "Rozumiesz drogę pakietu od hosta do usługi. Potrafisz odróżnić problem warstwy łącza, adresacji, routingu, DNS, transportu i aplikacji.",
+            "leftTitle": "OSI/TCP-IP, Ethernet, IPv4/IPv6, routing, VLAN, TCP/UDP i usługi sieciowe",
+            "rightTitle": "Packet Tracer, Linux CLI, Wireshark i raporty z diagnostyki",
+            "accent": "from-cyan-500 to-blue-600",
+            "lectures": [
+                  {
+                        "id": "e1-l1",
+                        "type": "lecture",
+                        "title": "Model OSI/TCP-IP i enkapsulacja",
+                        "badge": "Kluczowe",
+                        "desc": "Przyporządkuj Ethernet, IP, TCP/UDP, DNS, HTTP i TLS do warstw. Rozpisz, jak dane aplikacji stają się segmentem, pakietem i ramką oraz co zmienia się na routerze.",
+                        "wynik": "Jedna strona notatki i ustne wyjaśnienie drogi pakietu bez zaglądania do materiałów.",
+                        "czas": "45 min",
+                        "seq": 1,
+                        "priority": true
+                  },
+                  {
+                        "id": "e1-l2",
+                        "type": "lecture",
+                        "title": "Ethernet, MAC, ARP i tablica CAM",
+                        "badge": "Kluczowe",
+                        "desc": "Wyjaśnij różnicę między adresem MAC i IP, broadcastem ARP, odpowiedzią ARP oraz uczeniem adresów przez switch. Dodaj przypadek błędnej bramy i konfliktu IP.",
+                        "wynik": "Potrafisz przewidzieć, jakie ramki i zapytania ARP pojawią się w małej sieci.",
+                        "czas": "60 min",
+                        "seq": 2,
+                        "priority": true
+                  },
+                  {
+                        "id": "e1-l3",
+                        "type": "lecture",
+                        "title": "IPv4, CIDR, subnetting i VLSM",
+                        "badge": "Kluczowe",
+                        "desc": "Opanuj adres sieci, broadcast, zakres hostów, maskę, /31 i /32 na poziomie rozumienia zastosowań. Ćwicz również prefiksy spoza /24.",
+                        "wynik": "20 poprawnych zadań subnettingu i VLSM, także z podsieciami nie na granicy oktetu.",
+                        "czas": "2–3 h",
+                        "seq": 3,
+                        "priority": true
+                  },
+                  {
+                        "id": "e1-l4",
+                        "type": "lecture",
+                        "title": "Routing: longest prefix match i brama domyślna",
+                        "badge": "Kluczowe",
+                        "desc": "Poznaj tablicę routingu, next-hop, trasę connected/static/default, trasę powrotną i asymetrię routingu. Zrozum, dlaczego poprawna trasa w jedną stronę nie wystarcza.",
+                        "wynik": "Potrafisz ręcznie określić wyjściowy interfejs dla kilku adresów docelowych.",
+                        "czas": "60 min",
+                        "seq": 4,
+                        "priority": true
+                  },
+                  {
+                        "id": "e1-l5",
+                        "type": "lecture",
+                        "title": "TCP, UDP, porty, TLS i diagnostyka usług",
+                        "badge": "Kluczowe",
+                        "desc": "Rozumiej handshake TCP, retransmisje, timeout, reset, DNS UDP/TCP, TLS/certyfikaty i różnicę portu lokalnego oraz zdalnego. Zapamiętaj najczęściej spotykane porty: 22, 53, 80, 123, 443, 445, 3389.",
+                        "wynik": "Tabela protokół → port → zastosowanie oraz własne wyjaśnienie refused vs timed out.",
+                        "czas": "75 min",
+                        "seq": 5,
+                        "priority": true
+                  },
+                  {
+                        "id": "e1-l6",
+                        "type": "lecture",
+                        "title": "DNS, DHCP, ICMP, HTTP/HTTPS, SSH, NTP i SNMP",
+                        "badge": "Kluczowe",
+                        "desc": "Dla każdej usługi opisz: po co istnieje, kto inicjuje połączenie, jak wygląda typowy objaw awarii i jak ją sprawdzić. Nie ucz się samych numerów portów bez zastosowania.",
+                        "wynik": "Checklista diagnostyczna dla DNS, DHCP, HTTP, SSH i synchronizacji czasu.",
+                        "czas": "75 min",
+                        "seq": 6,
+                        "priority": true
+                  },
+                  {
+                        "id": "e1-l7",
+                        "type": "lecture",
+                        "title": "VLAN, access/trunk, 802.1Q i routing między VLAN",
+                        "badge": "Wykład",
+                        "desc": "Zrozum segmentację L2, tagowanie trunku, SVI/router-on-a-stick oraz typowy błąd native VLAN. Poznaj STP koncepcyjnie, bez głębokiego wchodzenia w tuning.",
+                        "wynik": "Rysunek dwóch VLAN-ów z opisem, gdzie potrzebny jest routing L3.",
+                        "czas": "60 min",
+                        "seq": 7
+                  },
+                  {
+                        "id": "e1-l8",
+                        "type": "lecture",
+                        "title": "IPv6: adresy, Neighbor Discovery i dual-stack",
+                        "badge": "Wykład",
+                        "desc": "Poznaj zapis IPv6, global unicast, link-local, SLAAC/DHCPv6, Neighbor Discovery oraz różnicę wobec ARP. Nie pomijaj praktycznego dual-stack.",
+                        "wynik": "Potrafisz wskazać adres link-local i wyjaśnić, czemu IPv6 nie używa ARP.",
+                        "czas": "60 min",
+                        "seq": 8
+                  }
+            ],
+            "labs": [
+                  {
+                        "id": "e1-p1",
+                        "type": "pt",
+                        "title": "Packet Tracer: mała sieć LAN i brama domyślna",
+                        "badge": "Packet Tracer",
+                        "desc": "Zbuduj 2 hosty, switch i router. Skonfiguruj adresy, maski i bramę. Zapisz topologię oraz tabelę adresacji.",
+                        "wynik": "Plik .pkt, hosty komunikują się lokalnie i z siecią za routerem.",
+                        "czas": "60 min",
+                        "seq": 9,
+                        "priority": true
+                  },
+                  {
+                        "id": "e1-p2",
+                        "type": "pt",
+                        "title": "Subnetting i VLSM — 20 zadań bez kalkulatora",
+                        "badge": "Laby sieciowe",
+                        "desc": "Rozwiąż 20 zadań od /24 do /28 oraz kilka większych prefiksów. Po każdym błędzie ustal, czy pomyliłeś blok, broadcast, czy liczbę hostów.",
+                        "wynik": "20 rozwiązań z krótkim opisem popełnionych błędów.",
+                        "czas": "2 h",
+                        "seq": 10,
+                        "priority": true
+                  },
+                  {
+                        "id": "e1-p3",
+                        "type": "pt",
+                        "title": "Routing statyczny — zbuduj i zepsuj trasę",
+                        "badge": "Packet Tracer",
+                        "desc": "Zbuduj topologię z 3 routerami. Usuń trasę powrotną lub wpisz zły next-hop, znajdź przyczynę przez show ip route, ping i traceroute, a następnie napraw.",
+                        "wynik": "Działająca topologia oraz raport objaw → test → przyczyna → naprawa.",
+                        "czas": "90 min",
+                        "seq": 11,
+                        "priority": true
+                  },
+                  {
+                        "id": "e1-p4",
+                        "type": "pt",
+                        "title": "VLAN + trunk + router-on-a-stick",
+                        "badge": "Packet Tracer",
+                        "desc": "Utwórz dwa VLAN-y, przypisz porty access, skonfiguruj trunk i routing między VLAN-ami. Wykonaj test pozytywny i negatywny.",
+                        "wynik": "Hosty komunikują się między VLAN-ami tylko po poprawnym skonfigurowaniu L3.",
+                        "czas": "90 min",
+                        "seq": 12
+                  },
+                  {
+                        "id": "e1-x1",
+                        "type": "linux",
+                        "title": "Linux: interfejsy, trasy, sąsiedzi i DNS",
+                        "badge": "Linux VM",
+                        "desc": "Zbadaj interfejsy, adresację, trasę domyślną, tablicę sąsiadów i resolver. Porównaj stan przed i po odnowieniu adresu lub zmianie DNS.",
+                        "wynik": "Raport z `ip`, `ip route`, `ip neigh`, `resolvectl`/`cat /etc/resolv.conf` i wnioskami.",
+                        "czas": "45 min",
+                        "seq": 13,
+                        "cmd": "ip -br addr && ip route && ip neigh"
+                  },
+                  {
+                        "id": "e1-x2",
+                        "type": "linux",
+                        "title": "Wireshark: DNS, TCP handshake i TLS",
+                        "badge": "Wireshark",
+                        "desc": "Zarejestruj zapytanie DNS, zestawienie TCP i handshake TLS podczas wejścia na HTTPS. Odczytaj adresy, porty, flagi TCP i odpowiedź DNS.",
+                        "wynik": "Plik .pcapng i 5 opisanych obserwacji; nie publikuj przechwyconych prywatnych danych.",
+                        "czas": "60–90 min",
+                        "seq": 14
+                  },
+                  {
+                        "id": "e1-x3",
+                        "type": "linux",
+                        "title": "Windows i Linux: DNS / port / trasa — ten sam incydent",
+                        "badge": "Diagnostyka",
+                        "desc": "Na Windows użyj ipconfig, nslookup, route print i Test-NetConnection. Na Linux użyj ip, dig, curl i nc. Porównaj wyniki dla tej samej usługi.",
+                        "wynik": "Dwukolumnowa ściąga Windows/Linux i procedura testowania DNS oraz TCP.",
+                        "czas": "60 min",
+                        "seq": 15,
+                        "cmd": "ipconfig /all; nslookup example.com; Test-NetConnection example.com -Port 443"
+                  },
+                  {
+                        "id": "e1-p5",
+                        "type": "pt",
+                        "title": "IPv4 + IPv6 dual-stack w Packet Tracer",
+                        "badge": "Laby sieciowe",
+                        "desc": "Skonfiguruj hosty i router dla IPv4 oraz IPv6. Przetestuj oba stosy osobno, sprawdź bramę link-local i Neighbor Discovery.",
+                        "wynik": "Działające ping IPv4 i IPv6 oraz tabela adresacji obu stosów.",
+                        "czas": "60–90 min",
+                        "seq": 16
+                  },
+                  {
+                        "id": "e1-x4",
+                        "type": "linux",
+                        "title": "Troubleshooting: ping nie jest dowodem działania usługi",
+                        "badge": "Kluczowe",
+                        "desc": "Zasymuluj sytuację, w której host odpowiada na ping, ale HTTPS nie działa, oraz sytuację, w której ICMP jest blokowany, a HTTPS działa. Użyj curl, nc i sprawdzenia portu.",
+                        "wynik": "Notatka: ICMP może być filtrowany; dostępność sprawdzaj testem właściwej usługi.",
+                        "czas": "40 min",
+                        "seq": 17,
+                        "cmd": "curl -Iv https://example.com && nc -zv example.com 443",
+                        "priority": true
+                  }
+            ],
+            "gate": {
+                  "id": "stage-1-gate",
+                  "type": "gate",
+                  "title": "Bramka E1: diagnoza warstwowa",
+                  "desc": "Bez notatek rozwiąż 4 scenariusze: błędna maska, brak trasy powrotnej, awaria DNS i usługa niedostępna na porcie. Zbuduj małą sieć z dwoma VLAN-ami oraz dual-stack IPv4/IPv6. Każdy test uzasadnij — nie zaczynaj od losowego wpisywania komend.",
+                  "wynik": "Co najmniej 80% odpowiedzi, działające topologie oraz 4 krótkie raporty incydentów.",
+                  "czas": "2–3 h"
+            }
+      },
+      {
+            "id": "stage-2",
+            "short": "E2",
+            "track": "systems",
+            "title": "ETAP 2: Linux, Windows, Active Directory i administracja",
+            "subtitle": "5–7 tygodni • ok. 45–60 h",
+            "objective": "Potrafisz wykonać podstawowe czynności administracyjne na Linux i Windows oraz diagnozować usługi, uprawnienia, logi, dyski, konta i typowe problemy Microsoft 365.",
+            "leftTitle": "Linux, systemd, logi, Windows 10/11, AD DS, Entra ID, Microsoft 365 i PowerShell",
+            "rightTitle": "Linux + Windows VM, scenariusze wsparcia użytkownika i kontrolowane awarie",
+            "accent": "from-emerald-500 to-green-600",
+            "lectures": [
+                  {
+                        "id": "e2-l1",
+                        "type": "lecture",
+                        "title": "Linux: filesystem, pakiety, użytkownicy i uprawnienia",
+                        "badge": "Kluczowe",
+                        "desc": "Poznaj hierarchię katalogów, właściciela/grupę, chmod/chown, sudo, apt/dnf, procesy i podstawowe narzędzia. Rozumiej różnice Ubuntu/Debian vs RHEL/Rocky/Amazon Linux.",
+                        "wynik": "Ściąga komend wraz z przykładem, kiedy użyć każdej z nich.",
+                        "czas": "90 min",
+                        "seq": 1,
+                        "priority": true
+                  },
+                  {
+                        "id": "e2-l2",
+                        "type": "lecture",
+                        "title": "Procesy, porty, systemd i journalctl",
+                        "badge": "Kluczowe",
+                        "desc": "Poznaj PID, sygnały, status usługi, enable/start/restart, logi jednostki systemd, kody wyjścia i zależności usług.",
+                        "wynik": "Potrafisz przejść od niedziałającej usługi do konkretnego komunikatu w logach.",
+                        "czas": "90 min",
+                        "seq": 2,
+                        "priority": true
+                  },
+                  {
+                        "id": "e2-l3",
+                        "type": "lecture",
+                        "title": "Linux storage: dyski, filesystem, mount i LVM",
+                        "badge": "Wykład",
+                        "desc": "Zrozum lsblk, partycję, filesystem, mount, fstab, inode, miejsce i liczbę inode. Poznaj PV/VG/LV koncepcyjnie.",
+                        "wynik": "Umiesz wyjaśnić różnicę: brak miejsca vs brak inode vs niezamontowany filesystem.",
+                        "czas": "60 min",
+                        "seq": 3
+                  },
+                  {
+                        "id": "e2-l4",
+                        "type": "lecture",
+                        "title": "SSH, firewall, aktualizacje i kopie zapasowe",
+                        "badge": "Kluczowe",
+                        "desc": "Poznaj klucze SSH, prawa plików, wyłączenie root login, firewall hosta, aktualizacje i zasadę testowania restore. Nie wykonuj zmian na systemie produkcyjnym bez uprawnień.",
+                        "wynik": "Checklista bezpiecznej konfiguracji małego serwera i testu odtworzenia.",
+                        "czas": "75 min",
+                        "seq": 4,
+                        "priority": true
+                  },
+                  {
+                        "id": "e2-l5",
+                        "type": "lecture",
+                        "title": "Windows 10/11: usługi, urządzenia, sieć i Event Viewer",
+                        "badge": "Kluczowe",
+                        "desc": "Poznaj Services, Task Manager, Device Manager, Event Viewer, Windows Update, Defender, profile sieciowe, RDP i podstawowe problemy użytkowników.",
+                        "wynik": "Potrafisz zebrać informacje o błędzie i znaleźć odpowiednie zdarzenie w dzienniku.",
+                        "czas": "90 min",
+                        "seq": 5,
+                        "priority": true
+                  },
+                  {
+                        "id": "e2-l6",
+                        "type": "lecture",
+                        "title": "Windows Server i Active Directory",
+                        "badge": "Windows/AD",
+                        "desc": "Poznaj domenę, Domain Controller, AD DS, OU, użytkowników, grupy, DNS, DHCP, GPO i RSAT. Rozumiej, że polityka GPO jest przetwarzana według zakresu i kolejności, a nie „magicznie”.",
+                        "wynik": "Diagram domena → OU → użytkownik/grupa oraz opis zastosowania GPO.",
+                        "czas": "90 min",
+                        "seq": 6
+                  },
+                  {
+                        "id": "e2-l7",
+                        "type": "lecture",
+                        "title": "PowerShell do administracji i diagnostyki",
+                        "badge": "PowerShell",
+                        "desc": "Poznaj pipeline, obiekty, Get-Help, Get-Service, Get-Process, Get-WinEvent, Get-NetIPConfiguration i Test-NetConnection.",
+                        "wynik": "Zestaw 10 przydatnych poleceń PowerShell z własnymi przykładami.",
+                        "czas": "90 min",
+                        "seq": 7,
+                        "priority": true
+                  },
+                  {
+                        "id": "e2-l8",
+                        "type": "lecture",
+                        "title": "Backup, restore, RPO/RTO i dokumentacja zmian",
+                        "badge": "Wykład",
+                        "desc": "Rozróżnij backup, snapshot, replikację i wysoką dostępność. Zdefiniuj RPO/RTO i naucz się potwierdzać odtworzenie, a nie tylko istnienie pliku kopii.",
+                        "wynik": "Prosta procedura backup/restore z podanym RPO/RTO.",
+                        "czas": "45 min",
+                        "seq": 8
+                  },
+                  {
+                        "id": "e2-l9",
+                        "type": "lecture",
+                        "title": "Microsoft 365 i Entra ID: podstawy wsparcia tożsamości i usług",
+                        "badge": "Windows/AD",
+                        "desc": "Poznaj tenant, użytkownika, grupę, MFA, podstawy Entra ID, role i różnicę między problemem konta, klienta Outlook/Teams/OneDrive oraz sieci. Zrozum, że nie każda awaria M365 jest awarią sieci — sprawdzaj status usługi i zakres wpływu.",
+                        "wynik": "Jednostronicowa mapa: konto/tożsamość → urządzenie/klient → usługa → sieć; wiesz, co sprawdzić, a co eskalować.",
+                        "czas": "60–75 min",
+                        "seq": 9,
+                        "priority": true
+                  }
+            ],
+            "labs": [
+                  {
+                        "id": "e2-x1",
+                        "type": "linux",
+                        "title": "Dwie VM Linux: SSH, użytkownicy, grupy i sudo",
+                        "badge": "Linux VM",
+                        "desc": "Utwórz dwie VM w sieci prywatnej. Skonfiguruj logowanie kluczem, dwóch użytkowników, grupę, prawa katalogu i sudo tylko dla uprawnionego konta.",
+                        "wynik": "Działa SSH; testy `id`, `groups`, `sudo -l` potwierdzają prawidłowe uprawnienia.",
+                        "czas": "90 min",
+                        "seq": 9,
+                        "cmd": "id && groups && sudo -l"
+                  },
+                  {
+                        "id": "e2-x2",
+                        "type": "linux",
+                        "title": "Usługa systemd: uruchom, zatrzymaj i diagnozuj",
+                        "badge": "Linux VM",
+                        "desc": "Uruchom nginx jako usługę. Zatrzymaj ją, odczytaj status i logi, znajdź błąd, uruchom ponownie i sprawdź dostępność HTTP.",
+                        "wynik": "Zrzut statusu systemd, logi i opis diagnozy.",
+                        "czas": "60 min",
+                        "seq": 10,
+                        "cmd": "systemctl status nginx && journalctl -u nginx -n 50"
+                  },
+                  {
+                        "id": "e2-x3",
+                        "type": "linux",
+                        "title": "Awaria zasobów: CPU, RAM, dysk i inode",
+                        "badge": "Diagnostyka",
+                        "desc": "W kontrolowanej VM zasymuluj wysokie użycie CPU lub zapchanie katalogu testowego. Zbadaj top/ps, free, df, df -i, du i lsof. Usuń wyłącznie własne pliki testowe.",
+                        "wynik": "Tabela objaw → narzędzie → wynik → bezpieczna naprawa.",
+                        "czas": "60 min",
+                        "seq": 11,
+                        "cmd": "top; free -h; df -h; df -i; du -xhd1 /var 2>/dev/null"
+                  },
+                  {
+                        "id": "e2-x4",
+                        "type": "linux",
+                        "title": "SSH hardening i firewall hosta",
+                        "badge": "Bezpieczeństwo",
+                        "desc": "Skonfiguruj osobne konto admin, klucz Ed25519 i reguły firewalla. Wyłącz root/password login dopiero po sprawdzeniu drugiej sesji i składni sshd.",
+                        "wynik": "Działa logowanie kluczem; porty są ograniczone; masz procedurę rollback.",
+                        "czas": "60 min",
+                        "seq": 12,
+                        "cmd": "sudo sshd -t && sudo systemctl reload ssh"
+                  },
+                  {
+                        "id": "e2-x5",
+                        "type": "linux",
+                        "title": "PowerShell: szybka diagnostyka stacji Windows",
+                        "badge": "PowerShell",
+                        "desc": "Zbierz konfigurację IP, DNS, trasę, port, stan usługi i ostatnie błędy. Zapisz wyniki do pliku tekstowego lub CSV.",
+                        "wynik": "Skrypt diagnostyczny uruchamia się bez ręcznego przeklikiwania GUI.",
+                        "czas": "60 min",
+                        "seq": 13,
+                        "cmd": "Get-NetIPConfiguration; Test-NetConnection example.com -Port 443; Get-Service"
+                  },
+                  {
+                        "id": "e2-x6",
+                        "type": "linux",
+                        "title": "Lab AD DS: domena, OU, użytkownicy, grupy i GPO",
+                        "badge": "Windows/AD",
+                        "desc": "Na Windows Server Evaluation utwórz domenę testową, OU, 2 grupy i 3 konta. Zastosuj jedną GPO do OU i przetestuj ją na kliencie.",
+                        "wynik": "Klient dołącza do domeny; `gpresult` pokazuje zastosowaną GPO; uprawnienia działają zgodnie z oczekiwaniem.",
+                        "czas": "2–3 h",
+                        "seq": 14,
+                        "priority": true
+                  },
+                  {
+                        "id": "e2-x7",
+                        "type": "linux",
+                        "title": "DNS/DHCP i blokada konta w Active Directory",
+                        "badge": "Windows/AD",
+                        "desc": "Utwórz rekord DNS i zakres DHCP w odizolowanym labie. Zablokuj testowe konto, odczytaj zdarzenie, odblokuj i opisz, jakie dane trafiają do zgłoszenia.",
+                        "wynik": "Działa rozwiązywanie nazwy i dzierżawa DHCP; poprawnie diagnozujesz blokadę konta.",
+                        "czas": "90 min",
+                        "seq": 15
+                  },
+                  {
+                        "id": "e2-x8",
+                        "type": "linux",
+                        "title": "Backup i restore: plik, konfiguracja i test odtworzenia",
+                        "badge": "Linux VM",
+                        "desc": "Zrób wersjonowaną kopię katalogu konfiguracji testowej, zasymuluj utratę pliku i odtwórz go. Zweryfikuj uprawnienia i zawartość.",
+                        "wynik": "Zapisany przebieg backup/restore z wynikiem i ograniczeniami.",
+                        "czas": "45 min",
+                        "seq": 16
+                  },
+                  {
+                        "id": "e2-x9",
+                        "type": "linux",
+                        "title": "Symulacja zgłoszeń Microsoft 365: Outlook, Teams i OneDrive",
+                        "badge": "IT Support",
+                        "desc": "Opracuj 3 scenariusze bez płatnego tenantu: Outlook nie loguje, Teams ma problem z audio, OneDrive nie synchronizuje. Dla każdego ustal zakres, sprawdź status usługi (jeśli dostępny), konto/MFA, klienta, czas systemowy, DNS/TCP i logi. Zapisz granicę L1 i warunek eskalacji.",
+                        "wynik": "3 tickety z testami rozstrzygającymi, dowodami, komunikatem dla użytkownika i jasną eskalacją — bez zgadywania ani proszenia o hasło.",
+                        "czas": "75–90 min",
+                        "seq": 17,
+                        "priority": true
+                  }
+            ],
+            "gate": {
+                  "id": "stage-2-gate",
+                  "type": "gate",
+                  "title": "Bramka E2: podstawowa administracja i diagnostyka",
+                  "desc": "Wykonaj bez instrukcji 5 zadań: napraw niedziałającą usługę Linux, znajdź błąd w logach, rozwiąż problem DNS na Windows, popraw uprawnienia oraz zdiagnozuj zablokowane konto w AD. Zapisz wszystkie działania jak do ticketu.",
+                  "wynik": "5 zadań zaliczonych, komendy i logi zebrane w raporcie, brak nieudokumentowanych zmian.",
+                  "czas": "2–3 h"
+            }
+      },
+      {
+            "id": "stage-3",
+            "short": "E3",
+            "track": "noc",
+            "title": "ETAP 3: NOC Operations — monitoring, incydenty i procedury",
+            "subtitle": "5–7 tygodni • ok. 45–60 h",
+            "objective": "To kluczowy etap wejścia do pierwszej pracy. Uczysz się wykrywać zdarzenia, weryfikować alerty, oceniać wpływ, prowadzić ticket, eskalować i dokumentować przywrócenie usługi.",
+            "leftTitle": "NOC L1, monitoring, SNMP, Zabbix, Syslog, metryki, SLA, ticketing i runbooki",
+            "rightTitle": "Własne środowisko monitoringu, celowo wywołane awarie i dokumentacja incydentów",
+            "accent": "from-amber-500 to-orange-600",
+            "lectures": [
+                  {
+                        "id": "e3-l1",
+                        "type": "lecture",
+                        "title": "Rola NOC: NOC vs SOC vs Service Desk",
+                        "badge": "NOC",
+                        "desc": "Zrozum zakres NOC L1/L2, monitoring dostępności i wydajności, eskalację do sieci/systemów/aplikacji oraz różnicę wobec SOC. NOC rozpoznaje incydent bezpieczeństwa i eskaluje go zgodnie z procedurą — nie prowadzi samodzielnie dochodzenia SOC.",
+                        "wynik": "Tabela: co rozwiązuje NOC L1, co eskaluje, a co należy do SOC lub administratora.",
+                        "czas": "45 min",
+                        "seq": 1,
+                        "priority": true,
+                        "noc": true
+                  },
+                  {
+                        "id": "e3-l2",
+                        "type": "lecture",
+                        "title": "Event, alert, incident, problem, request i change",
+                        "badge": "NOC",
+                        "desc": "Rozróżnij zdarzenie, alert, incydent, problem, service request i zmianę. Poznaj cykl: wykrycie → weryfikacja → priorytet → diagnoza → eskalacja/naprawa → potwierdzenie → zamknięcie.",
+                        "wynik": "Schemat procesu obsługi incydentu od alertu do zamknięcia.",
+                        "czas": "60 min",
+                        "seq": 2,
+                        "priority": true,
+                        "noc": true
+                  },
+                  {
+                        "id": "e3-l3",
+                        "type": "lecture",
+                        "title": "Metryki: availability, latency, jitter, loss i throughput",
+                        "badge": "NOC",
+                        "desc": "Poznaj dostępność, opóźnienie, jitter, utratę pakietów, przepustowość, CPU, RAM, dysk, liczbę połączeń i błędy HTTP. Odróżnij symptom od przyczyny.",
+                        "wynik": "Dla 8 metryk umiesz opisać, co mierzą i jakie zdarzenie mogą wskazywać.",
+                        "czas": "60 min",
+                        "seq": 3,
+                        "priority": true,
+                        "noc": true
+                  },
+                  {
+                        "id": "e3-l4",
+                        "type": "lecture",
+                        "title": "SNMP, OID, ICMP, agent i health checks",
+                        "badge": "NOC",
+                        "desc": "Poznaj polling i trap, OID, licznik interfejsu, SNMPv2c vs SNMPv3, ICMP, agent i check TCP/HTTP. W produkcji preferuj SNMPv3; v2c ćwicz tylko w odizolowanym labie.",
+                        "wynik": "Umiesz dobrać mechanizm monitoringu do hosta, interfejsu lub usługi.",
+                        "czas": "75 min",
+                        "seq": 4,
+                        "priority": true,
+                        "noc": true
+                  },
+                  {
+                        "id": "e3-l5",
+                        "type": "lecture",
+                        "title": "Zabbix: server, agent, item, trigger, template i discovery",
+                        "badge": "Zabbix",
+                        "desc": "Poznaj komponenty Zabbixa, hosty, itemy, triggery, template, action, problem/recovery, maintenance i dashboard. Odróżnij network discovery od mapowania topologii — to nie jest automatycznie to samo.",
+                        "wynik": "Diagram przepływu: host → item → trigger → event → notification.",
+                        "czas": "75 min",
+                        "seq": 5,
+                        "priority": true,
+                        "noc": true
+                  },
+                  {
+                        "id": "e3-l6",
+                        "type": "lecture",
+                        "title": "Logi: syslog, journald, Windows Event Log i NTP",
+                        "badge": "NOC",
+                        "desc": "Poznaj poziomy syslog, źródła logów, znaczniki czasu, synchronizację NTP, korelację zdarzeń i retencję. Uważaj na strefy czasowe oraz brak synchronizacji zegarów.",
+                        "wynik": "Procedura sprawdzenia czasu i zebrania logów z Linux i Windows.",
+                        "czas": "60 min",
+                        "seq": 6,
+                        "noc": true
+                  },
+                  {
+                        "id": "e3-l7",
+                        "type": "lecture",
+                        "title": "Ticket, SLA, impact/urgency, CMDB i eskalacja",
+                        "badge": "NOC",
+                        "desc": "Naucz się opisywać wpływ biznesowy, zakres, czas rozpoczęcia, dowody, wykonane testy, obejście, właściciela i kryterium zamknięcia. Priorytet wynika z wpływu i pilności, nie z głośności zgłaszającego.",
+                        "wynik": "Szablon ticketu oraz macierz przykładowych priorytetów.",
+                        "czas": "60 min",
+                        "seq": 7,
+                        "priority": true,
+                        "noc": true
+                  },
+                  {
+                        "id": "e3-l8",
+                        "type": "lecture",
+                        "title": "Runbook, handover, maintenance window i post-mortem",
+                        "badge": "NOC",
+                        "desc": "Poznaj procedurę przekazania zmiany, checklistę dyżuru, okno serwisowe, false positives, alert fatigue, root cause i post-mortem bez obwiniania.",
+                        "wynik": "Szablon handover i runbooku z warunkami eskalacji.",
+                        "czas": "45 min",
+                        "seq": 8,
+                        "noc": true
+                  }
+            ],
+            "labs": [
+                  {
+                        "id": "e3-n1",
+                        "type": "cloud",
+                        "title": "Zainstaluj Zabbix w labie i dodaj pierwszy host",
+                        "badge": "Zabbix",
+                        "desc": "Postaw Zabbix Server w VM lub przez oficjalny Docker Compose. Dodaj drugą VM z agentem. Zadbaj, aby monitoring był dostępny wyłącznie w prywatnej sieci labowej.",
+                        "wynik": "Dashboard hosta pokazuje dostępność, CPU, RAM i dysk; zapisujesz topologię środowiska.",
+                        "czas": "2–3 h",
+                        "seq": 9,
+                        "priority": true,
+                        "noc": true
+                  },
+                  {
+                        "id": "e3-n2",
+                        "type": "cloud",
+                        "title": "Monitoring sieci: ICMP, TCP, HTTP oraz SNMPv3",
+                        "badge": "Zabbix",
+                        "desc": "Skonfiguruj osobne checki hosta, TCP i HTTP. W odizolowanym labie skonfiguruj SNMPv3 z authPriv, sprawdź pobranie wybranych OID i nie umieszczaj community string ani haseł w repozytorium. SNMPv2c traktuj tylko jako porównanie/legacy.",
+                        "wynik": "Minimum 4 checki działają; masz potwierdzony odczyt SNMPv3 i rozróżniasz host reachable od service healthy.",
+                        "czas": "90 min",
+                        "seq": 10,
+                        "priority": true,
+                        "noc": true
+                  },
+                  {
+                        "id": "e3-n3",
+                        "type": "cloud",
+                        "title": "Triggery, progi, dashboard i alert recovery",
+                        "badge": "Zabbix",
+                        "desc": "Utwórz triggery dla host down, wysokiego użycia dysku i niedostępnej usługi. Skonfiguruj recovery i okno maintenance. Ustaw progi tak, aby nie alarmować przy każdym krótkim skoku.",
+                        "wynik": "3 sensowne alerty, dashboard i test przejścia PROBLEM → RECOVERY.",
+                        "czas": "90 min",
+                        "seq": 11,
+                        "priority": true,
+                        "noc": true
+                  },
+                  {
+                        "id": "e3-n4",
+                        "type": "cloud",
+                        "title": "Ćwiczenie incydentu: zatrzymaj Nginx i obsłuż alert",
+                        "badge": "Symulacja NOC",
+                        "desc": "Zatrzymaj testową usługę, odbierz alert, zweryfikuj zasięg, sprawdź systemctl/journalctl/port, przywróć usługę i potwierdź recovery. Nie rozwiązuj incydentu samym wyciszeniem alertu.",
+                        "wynik": "Ticket, chronologia zdarzeń, przyczyna, naprawa i potwierdzenie dostępności.",
+                        "czas": "60 min",
+                        "seq": 12,
+                        "priority": true,
+                        "noc": true
+                  },
+                  {
+                        "id": "e3-n5",
+                        "type": "cloud",
+                        "title": "Incydent sieciowy: packet loss i DNS failure",
+                        "badge": "Symulacja NOC",
+                        "desc": "Wykonaj testy z dwóch punktów: ping/mtr, dig/nslookup, curl, traceroute i tcpdump. Zasymuluj błędny DNS lub utratę pakietów w labie i określ, czy problem jest lokalny czy szerszy.",
+                        "wynik": "Raport z hipotezami, testami, dowodami i decyzją o eskalacji.",
+                        "czas": "75 min",
+                        "seq": 13,
+                        "priority": true,
+                        "noc": true
+                  },
+                  {
+                        "id": "e3-n6",
+                        "type": "cloud",
+                        "title": "Centralizacja logów i synchronizacja czasu",
+                        "badge": "Syslog",
+                        "desc": "Przekaż logi z drugiej VM do lokalnego syslog/rsyslog lub użyj journald i eksportu. Zestaw zdarzenie monitoringu z wpisem logu i sprawdź zgodność czasu.",
+                        "wynik": "Widzisz log z hosta źródłowego i potrafisz przypisać go do osi czasu incydentu.",
+                        "czas": "75 min",
+                        "seq": 14,
+                        "noc": true
+                  },
+                  {
+                        "id": "e3-n7",
+                        "type": "linux",
+                        "title": "Napisz 5 ticketów NOC i 3 runbooki",
+                        "badge": "ITSM",
+                        "desc": "Opracuj realistyczne zgłoszenia: host down, DNS, HTTPS 5xx, kończące się miejsce na dysku i wygasający certyfikat. Dla każdego podaj wpływ, priorytet, testy, obejście, eskalację i kryterium zamknięcia.",
+                        "wynik": "5 kompletnych ticketów oraz runbook: brak DNS, usługa down, packet loss.",
+                        "czas": "90 min",
+                        "seq": 15,
+                        "priority": true,
+                        "noc": true
+                  },
+                  {
+                        "id": "e3-n8",
+                        "type": "linux",
+                        "title": "Handover zmiany: co przekazujesz następnej osobie?",
+                        "badge": "NOC",
+                        "desc": "Przygotuj przekazanie dyżuru z listą aktywnych incydentów, właścicielami, terminami, wykonanymi testami, ryzykami i kontaktem eskalacyjnym. Nie kopiuj haseł ani danych wrażliwych do notatki.",
+                        "wynik": "Jednostronicowy handover z jasnym statusem i następnym krokiem każdego incydentu.",
+                        "czas": "45 min",
+                        "seq": 16,
+                        "noc": true
+                  },
+                  {
+                        "id": "e3-n9",
+                        "type": "cloud",
+                        "title": "False positive, maintenance i alert fatigue",
+                        "badge": "Zabbix",
+                        "desc": "Utwórz niepotrzebny alert, oceń jego przyczynę, dostosuj próg lub zależność i dodaj maintenance dla planowanej przerwy. Zapisz, dlaczego nie wolno po prostu wyłączać monitoringu.",
+                        "wynik": "Przed/po: mniej fałszywych alertów bez utraty istotnego sygnału.",
+                        "czas": "45 min",
+                        "seq": 17,
+                        "noc": true
+                  }
+            ],
+            "gate": {
+                  "id": "stage-3-gate",
+                  "type": "gate",
+                  "title": "Bramka E3: NOC L1 Ready — rozpocznij aplikowanie",
+                  "desc": "Przeprowadź symulację 4 incydentów: host down, awaria DNS, HTTP 5xx i disk space. Zbierz dowody, użyj monitoringu, utwórz tickety, wykonaj jedną naprawę w labie, jedną eskalację i napisz handover. Odpowiedz ustnie na pytania o TCP/IP, DNS, DHCP, SNMP, Linux, Windows i SLA.",
+                  "wynik": "Masz działający monitoring minimum 3 hostów/usług, 4 raporty incydentów, 5 ticketów, 3 runbooki i 10-minutową symulację rozmowy. Po zaliczeniu zacznij aplikować na NOC L1 / Monitoring Operator / IT Operations / Network Support — nie czekaj na AWS.",
+                  "czas": "3–4 h",
+                  "noc": true,
+                  "priority": true
+            }
+      },
+      {
+            "id": "stage-4",
+            "short": "E4",
+            "track": "automation",
+            "title": "ETAP 4: Automatyzacja operacji — Bash, Python, PowerShell, Git i Ansible",
+            "subtitle": "5–7 tygodni • ok. 40–55 h",
+            "objective": "Automatyzujesz powtarzalne czynności NOC/systemowe, ale kod pozostaje prosty, testowalny i czytelny. To pomost od pracy operacyjnej do Cloud Engineering.",
+            "leftTitle": "Git, Bash, Python, PowerShell, REST/JSON/YAML i Ansible",
+            "rightTitle": "Skrypty diagnostyczne, raporty logów, automatyzacja VM i repozytorium z testami",
+            "accent": "from-teal-500 to-emerald-600",
+            "lectures": [
+                  {
+                        "id": "e4-l1",
+                        "type": "lecture",
+                        "title": "Git: branch, commit, merge, PR i konflikt",
+                        "badge": "Git",
+                        "desc": "Poznaj status/diff/log, branch, merge, rebase koncepcyjnie, pull request, review i rozwiązywanie konfliktów. Nigdy nie commituj kluczy, tokenów ani plików .env.",
+                        "wynik": "Potrafisz pracować na branchu i opisać zmianę w PR.",
+                        "czas": "60 min",
+                        "seq": 1,
+                        "priority": true
+                  },
+                  {
+                        "id": "e4-l2",
+                        "type": "lecture",
+                        "title": "Bash: zmienne, warunki, pętle, exit code i logowanie",
+                        "badge": "Bash",
+                        "desc": "Poznaj argumenty, `$?`, `set -euo pipefail`, przekierowania stdout/stderr, grep/sed/awk i pułapki cytowania. Używaj bezpiecznych ścieżek i testuj na plikach testowych.",
+                        "wynik": "Umiesz wyjaśnić, dlaczego skrypt zakończył się błędem i gdzie trafił log.",
+                        "czas": "90 min",
+                        "seq": 2
+                  },
+                  {
+                        "id": "e4-l3",
+                        "type": "lecture",
+                        "title": "Python dla automatyzacji: funkcje, wyjątki, pliki i logging",
+                        "badge": "Python",
+                        "desc": "Przerób typy danych, funkcje, moduły, pathlib, exceptions, logging, CSV/JSON, requests i `ipaddress`. Nie ucz się frameworków webowych przed opanowaniem skryptów.",
+                        "wynik": "Plan nauki Pythona ograniczony do automatyzacji zadań systemowych i sieciowych.",
+                        "czas": "2 h",
+                        "seq": 3,
+                        "priority": true
+                  },
+                  {
+                        "id": "e4-l4",
+                        "type": "lecture",
+                        "title": "PowerShell: obiekty, pipeline i zdalna administracja",
+                        "badge": "PowerShell",
+                        "desc": "Rozumiej, że PowerShell przesyła obiekty, a nie tylko tekst. Poznaj Where-Object, Select-Object, Export-Csv, Get-WinEvent, Get-Service i podstawy remoting.",
+                        "wynik": "Potrafisz wybrać pola, filtrować wyniki i eksportować raport do CSV.",
+                        "czas": "75 min",
+                        "seq": 4
+                  },
+                  {
+                        "id": "e4-l5",
+                        "type": "lecture",
+                        "title": "REST API, HTTP status, curl, jq, JSON i YAML",
+                        "badge": "API",
+                        "desc": "Poznaj GET/POST/PUT/PATCH/DELETE, statusy 2xx/4xx/5xx, nagłówki, tokeny, JSON i YAML. Nie umieszczaj sekretów w poleceniach, historii terminala ani publicznych logach.",
+                        "wynik": "Umiesz pobrać API, odczytać JSON i rozpoznać timeout vs błąd HTTP.",
+                        "czas": "75 min",
+                        "seq": 5
+                  },
+                  {
+                        "id": "e4-l6",
+                        "type": "lecture",
+                        "title": "Ansible: inventory, playbook, idempotencja i check mode",
+                        "badge": "Ansible",
+                        "desc": "Poznaj inventory, playbook, module, handler, become, variables, vault i idempotencję. Odróżnij zarządzanie konfiguracją (Ansible) od deklarowania infrastruktury (Terraform).",
+                        "wynik": "Potrafisz opisać przepływ playbooka i bezpiecznie użyć check mode.",
+                        "czas": "75 min",
+                        "seq": 6
+                  }
+            ],
+            "labs": [
+                  {
+                        "id": "e4-x1",
+                        "type": "linux",
+                        "title": "Bash: health-check usługi i automatyczny raport",
+                        "badge": "Bash",
+                        "desc": "Napisz skrypt sprawdzający DNS, port TCP, HTTP status i wolne miejsce. Zwróć niezerowy kod wyjścia przy błędzie i zapisuj timestamp oraz wynik do logu.",
+                        "wynik": "Skrypt ma opcje help, sensowne exit codes i czytelny log.",
+                        "czas": "90 min",
+                        "seq": 7,
+                        "cmd": "bash -n healthcheck.sh && ./healthcheck.sh"
+                  },
+                  {
+                        "id": "e4-x2",
+                        "type": "linux",
+                        "title": "Python: parser logów i raport incydentów CSV",
+                        "badge": "Python",
+                        "desc": "Wczytaj próbkę logów, policz błędy 4xx/5xx, grupuj po usłudze i wygeneruj raport CSV. Obsłuż pusty plik, brak pola i niepoprawny timestamp.",
+                        "wynik": "Repozytorium z parserem, przykładowym logiem i wygenerowanym raportem.",
+                        "czas": "2 h",
+                        "seq": 8,
+                        "priority": true
+                  },
+                  {
+                        "id": "e4-x3",
+                        "type": "linux",
+                        "title": "Python: inwentarz adresów i walidacja CIDR",
+                        "badge": "Python",
+                        "desc": "Wczytaj CSV z hostami i prefiksami, sprawdź poprawność przez `ipaddress`, wykryj duplikaty IP i zapisz błędne rekordy do osobnego pliku.",
+                        "wynik": "Skrypt wykrywa niepoprawny adres, duplikat i niezgodność prefiksu.",
+                        "czas": "90 min",
+                        "seq": 9
+                  },
+                  {
+                        "id": "e4-x4",
+                        "type": "linux",
+                        "title": "PowerShell: raport usług i błędów Windows",
+                        "badge": "PowerShell",
+                        "desc": "Napisz skrypt, który eksportuje wybrane usługi, konfigurację sieci i ostatnie błędy System/Application z Event Log do CSV.",
+                        "wynik": "Raport można uruchomić ponownie i odczytać bez ręcznej obróbki.",
+                        "czas": "90 min",
+                        "seq": 10
+                  },
+                  {
+                        "id": "e4-x5",
+                        "type": "linux",
+                        "title": "GitHub: repo, branch, Pull Request i code review",
+                        "badge": "Git",
+                        "desc": "Umieść skrypty w repozytorium. Zrób oddzielny branch, PR, opis problemu, instrukcję testu i poprawki po review. Dodaj .gitignore i sprawdź historię pod kątem sekretów.",
+                        "wynik": "Publiczne repo z sensownym README, PR i czystą historią.",
+                        "czas": "60 min",
+                        "seq": 11
+                  },
+                  {
+                        "id": "e4-x6",
+                        "type": "linux",
+                        "title": "Ansible: skonfiguruj Nginx na dwóch VM",
+                        "badge": "Ansible",
+                        "desc": "Zbuduj inventory dla dwóch testowych VM. Playbook ma zainstalować Nginx, wdrożyć prostą stronę, uruchomić usługę i sprawdzić port. Uruchom go drugi raz.",
+                        "wynik": "Drugi run jest idempotentny (brak niepotrzebnych zmian); oba hosty są skonfigurowane.",
+                        "czas": "2 h",
+                        "seq": 12,
+                        "priority": true
+                  },
+                  {
+                        "id": "e4-x7",
+                        "type": "cloud",
+                        "title": "Automatyzacja NOC: pobierz stan hostów i utwórz raport",
+                        "badge": "API",
+                        "desc": "Użyj lokalnego API lub API narzędzia labowego, aby pobrać stan hostów/alertów, przefiltrować problemy i zapisać CSV/JSON. Jeśli API jest niedostępne, użyj przykładowego pliku JSON.",
+                        "wynik": "Skrypt robi raport z listą problemów i czasem pobrania.",
+                        "czas": "90 min",
+                        "seq": 13
+                  },
+                  {
+                        "id": "e4-x8",
+                        "type": "linux",
+                        "title": "Testy jednostkowe, lint i bezpieczne sekrety",
+                        "badge": "Python/Git",
+                        "desc": "Dodaj pytest dla parsera (poprawne i błędne dane), podstawowy lint/format i `.env.example`. Dodaj skan repo pod kątem sekretów lub ręczny przegląd git history.",
+                        "wynik": "Testy przechodzą, instrukcja uruchomienia działa na czystej VM, repo nie zawiera sekretów.",
+                        "czas": "90 min",
+                        "seq": 14
+                  }
+            ],
+            "gate": {
+                  "id": "stage-4-gate",
+                  "type": "gate",
+                  "title": "Bramka E4: operacyjna automatyzacja w portfolio",
+                  "desc": "Bez kopiowania gotowego projektu napisz lub popraw 3 narzędzia: Bash health-check, Python parser logów oraz PowerShell raport usług. Dodaj testy do Pythona, repozytorium Git i Ansible playbook dla dwóch VM. Wyjaśnij błędy i ograniczenia każdego narzędzia.",
+                  "wynik": "Jedno uporządkowane repo, README, testy, 3 działające skrypty i idempotentny playbook.",
+                  "czas": "2–3 h"
+            }
+      },
+      {
+            "id": "stage-5",
+            "short": "E5",
+            "track": "containers",
+            "title": "ETAP 5: Docker i utrzymanie usług kontenerowych",
+            "subtitle": "3–4 tygodnie • ok. 25–35 h",
+            "objective": "Potrafisz uruchomić usługę, sprawdzić jej logi i sieć, zachować dane po restarcie i rozwiązać typowe problemy kontenera. Kubernetes pozostaje na razie dodatkiem.",
+            "leftTitle": "Image/container, Dockerfile, Compose, network, volume, healthcheck i bezpieczeństwo",
+            "rightTitle": "Stos Nginx + aplikacja + baza oraz scenariusze awarii",
+            "accent": "from-sky-500 to-cyan-600",
+            "lectures": [
+                  {
+                        "id": "e5-l1",
+                        "type": "lecture",
+                        "title": "Kontener vs VM, image layers i registry",
+                        "badge": "Docker",
+                        "desc": "Zrozum namespace/cgroups koncepcyjnie, obraz, kontener, warstwy, cache, tag i registry. Poznaj `docker ps`, `inspect`, `logs`, `exec` i `stats`.",
+                        "wynik": "Potrafisz wyjaśnić różnicę image/container i zdiagnozować zatrzymany kontener.",
+                        "czas": "60 min",
+                        "seq": 1,
+                        "priority": true
+                  },
+                  {
+                        "id": "e5-l2",
+                        "type": "lecture",
+                        "title": "Dockerfile: build, porty, użytkownik i HEALTHCHECK",
+                        "badge": "Docker",
+                        "desc": "Poznaj FROM, WORKDIR, COPY, RUN, CMD/ENTRYPOINT, EXPOSE, USER, .dockerignore i multi-stage. Nie uruchamiaj kontenera jako root bez uzasadnienia.",
+                        "wynik": "Czytelny Dockerfile i wyjaśnienie każdej instrukcji.",
+                        "czas": "75 min",
+                        "seq": 2
+                  },
+                  {
+                        "id": "e5-l3",
+                        "type": "lecture",
+                        "title": "Docker networking i DNS usług",
+                        "badge": "Docker",
+                        "desc": "Poznaj bridge, user-defined networks, publikację portu, komunikację po nazwie usługi i izolację frontend/backend. Rozróżnij port kontenera i hosta.",
+                        "wynik": "Diagram dwóch sieci i poprawne wyjaśnienie przepływu ruchu.",
+                        "czas": "60 min",
+                        "seq": 3,
+                        "priority": true
+                  },
+                  {
+                        "id": "e5-l4",
+                        "type": "lecture",
+                        "title": "Volumes, Compose, healthcheck i logi",
+                        "badge": "Docker",
+                        "desc": "Poznaj bind mount vs volume, compose services, depends_on z healthcheck, restart policy i log drivers. Rozumiej, dlaczego samo `depends_on` nie gwarantuje gotowości bazy.",
+                        "wynik": "Umiesz wyjaśnić, co przetrwa usunięcie/odtworzenie kontenera.",
+                        "czas": "60 min",
+                        "seq": 4
+                  },
+                  {
+                        "id": "e5-l5",
+                        "type": "lecture",
+                        "title": "Bezpieczeństwo obrazu i troubleshooting",
+                        "badge": "Docker",
+                        "desc": "Poznaj minimalne obrazy, non-root, read-only filesystem, capabilities, skan podatności i obsługę exit code 1/125/126/127/137 na poziomie diagnostycznym.",
+                        "wynik": "Checklista bezpieczeństwa kontenera i diagnostyki.",
+                        "czas": "60 min",
+                        "seq": 5
+                  }
+            ],
+            "labs": [
+                  {
+                        "id": "e5-x1",
+                        "type": "cloud",
+                        "title": "Uruchom własną aplikację w Dockerze jako non-root",
+                        "badge": "Docker",
+                        "desc": "Skonteneryzuj prostą aplikację HTTP. Zbuduj obraz, dodaj healthcheck, uruchom bez roota i sprawdź logs/inspect/exec.",
+                        "wynik": "Aplikacja odpowiada, healthcheck przechodzi i kontener nie działa jako root.",
+                        "czas": "90 min",
+                        "seq": 6
+                  },
+                  {
+                        "id": "e5-x2",
+                        "type": "cloud",
+                        "title": "Compose: Nginx + aplikacja + PostgreSQL",
+                        "badge": "Docker",
+                        "desc": "Uruchom trzy usługi w Compose. Baza nie ma opublikowanego portu do internetu, dane zapisują się w volume, a aplikacja łączy się z bazą przez nazwę usługi.",
+                        "wynik": "Stos uruchamia się z jednej komendy i zachowuje dane po restarcie.",
+                        "czas": "2 h",
+                        "seq": 7,
+                        "priority": true
+                  },
+                  {
+                        "id": "e5-x3",
+                        "type": "cloud",
+                        "title": "Zepsuj DNS, port i healthcheck — napraw",
+                        "badge": "Symulacja",
+                        "desc": "Zmień nazwę usługi w konfiguracji, zajmij port hosta, a potem ustaw błędny healthcheck. Diagnozuj przez docker logs, inspect, network inspect i ps.",
+                        "wynik": "Trzy krótkie raporty z objawem, komendą diagnostyczną i naprawą.",
+                        "czas": "90 min",
+                        "seq": 8
+                  },
+                  {
+                        "id": "e5-x4",
+                        "type": "cloud",
+                        "title": "GHCR: opublikuj i pobierz wersjonowany obraz",
+                        "badge": "Registry",
+                        "desc": "Opublikuj obraz w GitHub Container Registry z tagiem wersji. Pobierz go na drugiej VM. Nie umieszczaj tokenu w README ani w obrazie.",
+                        "wynik": "Druga VM pobiera obraz; instrukcja logowania nie ujawnia sekretu.",
+                        "czas": "60 min",
+                        "seq": 9
+                  },
+                  {
+                        "id": "e5-x5",
+                        "type": "cloud",
+                        "title": "Skan obrazu i poprawa podatności",
+                        "badge": "Bezpieczeństwo",
+                        "desc": "Uruchom Trivy image lub inny skaner dla swojego obrazu. Wybierz 3 istotne podatności, sprawdź bazowy obraz i aktualizacje, przebuduj i porównaj wynik.",
+                        "wynik": "Raport przed/po i uzasadnienie, które podatności można realnie usunąć.",
+                        "czas": "60 min",
+                        "seq": 10
+                  },
+                  {
+                        "id": "e5-x6",
+                        "type": "cloud",
+                        "title": "Monitoring kontenerów: health, zasoby i logi",
+                        "badge": "NOC",
+                        "desc": "Obserwuj CPU, RAM, restart count, health status i logi. Zatrzymaj usługę, potwierdź alert/objaw i wykonaj bezpieczne przywrócenie.",
+                        "wynik": "Krótki runbook utrzymaniowy dla stosu Compose.",
+                        "czas": "60 min",
+                        "seq": 11,
+                        "noc": true
+                  }
+            ],
+            "gate": {
+                  "id": "stage-5-gate",
+                  "type": "gate",
+                  "title": "Bramka E5: usługa kontenerowa do utrzymania",
+                  "desc": "Od zera uruchom Compose z aplikacją i bazą, sprawdź trwałość danych, izolację sieci, healthcheck, non-root, logi i monitoring. Zasymuluj dwie awarie i napisz runbook ich diagnozy.",
+                  "wynik": "Usługa działa po restarcie VM, dane pozostają, baza nie jest publiczna, a awarie mają opisane procedury.",
+                  "czas": "2 h"
+            }
+      },
+      {
+            "id": "stage-6",
+            "short": "E6",
+            "track": "aws",
+            "title": "ETAP 6: AWS Cloud Operations — sieć, IAM, compute, storage i monitoring",
+            "subtitle": "6–8 tygodni • ok. 50–65 h",
+            "objective": "Przechodzisz z infrastruktury on-prem/labowej do AWS. Priorytetem jest umiejętność wdrożenia, monitorowania, zabezpieczenia, diagnozowania i usunięcia środowiska.",
+            "leftTitle": "IAM, VPC, EC2, SSM, S3, RDS, CloudWatch, CloudTrail, AWS CLI i koszty",
+            "rightTitle": "Krótko żyjące środowisko labowe, role IAM, logi, alerty i pełny cleanup",
+            "accent": "from-indigo-500 to-purple-600",
+            "lectures": [
+                  {
+                        "id": "e6-l1",
+                        "type": "lecture",
+                        "title": "AWS account, region, AZ i Shared Responsibility",
+                        "badge": "AWS",
+                        "desc": "Poznaj konto, region, Availability Zone, usługi globalne/regionalne, shared responsibility i podstawowe ograniczenia Free Tier. Zrozum, że alert budżetowy nie jest twardym limitem wydatków.",
+                        "wynik": "Tabela: co zabezpiecza AWS, co konfigurujesz Ty i jakie zasoby mogą kosztować.",
+                        "czas": "60 min",
+                        "seq": 1,
+                        "priority": true
+                  },
+                  {
+                        "id": "e6-l2",
+                        "type": "lecture",
+                        "title": "IAM: Identity Center, role, policy i least privilege",
+                        "badge": "AWS Security",
+                        "desc": "Poznaj root, IAM User, IAM Role, policy evaluation, trust policy, federation i MFA. Preferuj tymczasowe poświadczenia dla ludzi i workload; nie traktuj długowiecznych access keys jako domyślnej metody.",
+                        "wynik": "Diagram człowiek → federacja/Identity Center → role oraz workload → instance role.",
+                        "czas": "90 min",
+                        "seq": 2,
+                        "priority": true
+                  },
+                  {
+                        "id": "e6-l3",
+                        "type": "lecture",
+                        "title": "VPC: CIDR, subnet, route table, IGW, NAT i endpoint",
+                        "badge": "AWS Network",
+                        "desc": "Zrozum VPC, public/private subnet, route table, internet gateway, NAT Gateway, VPC endpoint, peering i podstawy hybrydowego VPN. NAT Gateway jest płatny; endpoint może ograniczyć potrzebę routingu przez NAT dla wybranych usług.",
+                        "wynik": "Diagram VPC z przepływem dla hosta publicznego i prywatnego.",
+                        "czas": "90 min",
+                        "seq": 3,
+                        "priority": true
+                  },
+                  {
+                        "id": "e6-l4",
+                        "type": "lecture",
+                        "title": "Security Group vs Network ACL — stanowość i zakres",
+                        "badge": "AWS Security",
+                        "desc": "Security Group jest stanowa i przypisana do interfejsu; NACL jest bezstanowa i działa na poziomie podsieci. To podobieństwa funkcjonalne, ale nie idealne odpowiedniki ACL Cisco.",
+                        "wynik": "Tabela kierunek inbound/outbound, stateful/stateless i kolejność reguł.",
+                        "czas": "45 min",
+                        "seq": 4,
+                        "priority": true
+                  },
+                  {
+                        "id": "e6-l5",
+                        "type": "lecture",
+                        "title": "EC2, EBS, SSM i role instancji",
+                        "badge": "AWS Compute",
+                        "desc": "Poznaj typy instancji, user data, AMI, EBS, instance profile, SSM Session Manager i podstawowe lifecycle. Preferuj SSM zamiast wystawiania SSH do internetu.",
+                        "wynik": "Umiesz opisać bezpieczną ścieżkę administracji instancją w prywatnej podsieci.",
+                        "czas": "60 min",
+                        "seq": 5
+                  },
+                  {
+                        "id": "e6-l6",
+                        "type": "lecture",
+                        "title": "S3, szyfrowanie, wersjonowanie i lifecycle",
+                        "badge": "AWS Storage",
+                        "desc": "Poznaj bucket/object, Block Public Access, bucket policy, versioning, encryption, lifecycle i presigned URL. Rozróżnij dostęp publiczny od czasowego URL.",
+                        "wynik": "Checklista bezpiecznego bucketu i scenariusz odzyskania poprzedniej wersji obiektu.",
+                        "czas": "60 min",
+                        "seq": 6
+                  },
+                  {
+                        "id": "e6-l7",
+                        "type": "lecture",
+                        "title": "CloudWatch, CloudTrail i VPC Flow Logs",
+                        "badge": "AWS Observability",
+                        "desc": "CloudWatch: metryki, logi, alarmy i dashboardy. CloudTrail: kto wykonał operację API. VPC Flow Logs: metadane przepływów sieciowych, a nie pełny packet capture.",
+                        "wynik": "Tabela: na jakie pytanie odpowiada każde narzędzie.",
+                        "czas": "75 min",
+                        "seq": 7,
+                        "priority": true
+                  },
+                  {
+                        "id": "e6-l8",
+                        "type": "lecture",
+                        "title": "RDS, backup/restore, Route 53 i ALB — podstawy",
+                        "badge": "AWS Services",
+                        "desc": "Poznaj RDS, Multi-AZ vs read replica, snapshot/restore, Route 53 private/public hosted zones i Application Load Balancer. Zrozum, co jest wysoką dostępnością, a co tylko kopią danych.",
+                        "wynik": "Diagram prostej aplikacji i krótki opis punktów awarii oraz kosztów.",
+                        "czas": "90 min",
+                        "seq": 8
+                  }
+            ],
+            "labs": [
+                  {
+                        "id": "e6-a1",
+                        "type": "cloud",
+                        "title": "Bezpieczny start konta AWS i kontrola kosztów",
+                        "badge": "FinOps",
+                        "desc": "Zabezpiecz root przez MFA, ustaw alerty budżetowe, włącz Cost Explorer, sprawdź regiony i zapisz checklistę sprzątania. Używaj tymczasowych poświadczeń dla użytkownika; nie twórz długowiecznych kluczy tylko po to, by „mieć CLI”.",
+                        "wynik": "MFA, alerty, billing check i zapisany cleanup checklist.",
+                        "czas": "60 min",
+                        "seq": 9,
+                        "priority": true
+                  },
+                  {
+                        "id": "e6-a2",
+                        "type": "cloud",
+                        "title": "AWS CLI: identity, profile i podstawowy inventory",
+                        "badge": "AWS CLI",
+                        "desc": "Skonfiguruj bezpieczny sposób uzyskania sesji CLI (np. IAM Identity Center), sprawdź tożsamość i wypisz podstawowe zasoby. Nie commituj plików credentials.",
+                        "wynik": "Raport zasobów i potwierdzenie, jaką rolą wykonano operacje.",
+                        "czas": "60 min",
+                        "seq": 10,
+                        "cmd": "aws sts get-caller-identity"
+                  },
+                  {
+                        "id": "e6-a3",
+                        "type": "cloud",
+                        "title": "VPC od zera: public/private subnet i routing",
+                        "badge": "AWS Network",
+                        "desc": "Utwórz VPC, subnet, IGW, route tables i reguły Security Group. Na pierwszym labie użyj prostego przepływu; NAT Gateway dodaj jako krótkotrwały eksperyment kosztowy, a potem usuń.",
+                        "wynik": "Diagram, tablica tras i test reachability z uzasadnieniem.",
+                        "czas": "2 h",
+                        "seq": 11,
+                        "priority": true
+                  },
+                  {
+                        "id": "e6-a4",
+                        "type": "cloud",
+                        "title": "EC2 w prywatnej podsieci przez SSM — bez publicznego SSH",
+                        "badge": "AWS Compute",
+                        "desc": "Uruchom małą instancję w prywatnej podsieci, przypisz właściwą rolę SSM, sprawdź wymagane endpointy/wyjście i połącz się Session Manager.",
+                        "wynik": "Sesja SSM działa; Security Group nie otwiera 22/0.0.0.0/0.",
+                        "czas": "90 min",
+                        "seq": 12
+                  },
+                  {
+                        "id": "e6-a5",
+                        "type": "cloud",
+                        "title": "S3: prywatny bucket, versioning i restore",
+                        "badge": "AWS Storage",
+                        "desc": "Utwórz bucket, włącz Block Public Access, wersjonowanie i szyfrowanie. Zmień plik, odzyskaj poprzednią wersję i przetestuj presigned URL z krótkim terminem.",
+                        "wynik": "Udany restore wersji i potwierdzenie braku publicznego dostępu.",
+                        "czas": "60 min",
+                        "seq": 13
+                  },
+                  {
+                        "id": "e6-a6",
+                        "type": "cloud",
+                        "title": "CloudWatch: alarm, log group i dashboard",
+                        "badge": "AWS Observability",
+                        "desc": "Zbierz logi z testowej usługi/instancji, utwórz alarm na metrykę, dashboard i sprawdź historię alarmu. Użyj prostego filtra błędów.",
+                        "wynik": "Alarm przechodzi do ALARM i OK, dashboard pokazuje metryki i logi.",
+                        "czas": "90 min",
+                        "seq": 14,
+                        "priority": true
+                  },
+                  {
+                        "id": "e6-a7",
+                        "type": "cloud",
+                        "title": "CloudTrail: kto zmienił Security Group?",
+                        "badge": "AWS Security",
+                        "desc": "Wykonaj kontrolowaną zmianę na zasobie testowym. W CloudTrail odszukaj zdarzenie, użytkownika/rolę, czas i nazwę API. Przywróć bezpieczną konfigurację.",
+                        "wynik": "Raport audytowy: kto/co/kiedy/jaki zasób i jak przywrócono stan.",
+                        "czas": "60 min",
+                        "seq": 15
+                  },
+                  {
+                        "id": "e6-a8",
+                        "type": "cloud",
+                        "title": "VPC troubleshooting: route, SG, NACL i Flow Logs",
+                        "badge": "Symulacja AWS",
+                        "desc": "Zasymuluj brak trasy, blokadę Security Group i błąd portu aplikacji. Użyj testów z hosta, Reachability Analyzer jeśli dostępny oraz Flow Logs, aby nie zgadywać.",
+                        "wynik": "Trzy raporty incydentów z odróżnieniem błędu sieci od błędu aplikacji.",
+                        "czas": "2 h",
+                        "seq": 16,
+                        "priority": true
+                  },
+                  {
+                        "id": "e6-a9",
+                        "type": "cloud",
+                        "title": "RDS backup/restore — ćwiczenie krótkie lub demonstracyjne",
+                        "badge": "AWS Database",
+                        "desc": "Jeśli rachunek i dostępność budżetu pozwalają, uruchom najmniejszy odpowiedni RDS na krótko, wykonaj snapshot/restore i natychmiast usuń zasoby. Alternatywnie wykonaj pełne ćwiczenie na PostgreSQL lokalnie i przeanalizuj AWS procedurę.",
+                        "wynik": "Udokumentowany test odtworzenia; brak pozostawionych zasobów płatnych.",
+                        "czas": "60–90 min",
+                        "seq": 17
+                  },
+                  {
+                        "id": "e6-a10",
+                        "type": "cloud",
+                        "title": "Cleanup i audyt kosztów po każdym laboratorium",
+                        "badge": "FinOps",
+                        "desc": "Usuń instancje, EBS, NAT Gateway, ALB, RDS, publiczne IPv4 i logi/zasoby, których już nie potrzebujesz. Porównaj Billing/Cost Explorer i wyjaśnij opóźnienie raportowania kosztów.",
+                        "wynik": "Lista zasobów usuniętych i rzeczywisty koszt po zakończeniu laboratorium.",
+                        "czas": "30 min",
+                        "seq": 18,
+                        "priority": true
+                  }
+            ],
+            "gate": {
+                  "id": "stage-6-gate",
+                  "type": "gate",
+                  "title": "Bramka E6: Cloud Operations — odtwórz, monitoruj i posprzątaj",
+                  "desc": "Zbuduj niewielkie środowisko AWS z VPC, EC2 w prywatnej podsieci, SSM, rolą IAM i bucketem S3. Dodaj alarm CloudWatch i odczytaj zmianę z CloudTrail. Celowo zepsuj jedną regułę sieciową, zdiagnozuj i napraw. Zakończ pełnym cleanup.",
+                  "wynik": "Środowisko działa bez otwartego SSH, uprawnienia są minimalne, alarm i log audytowy są widoczne, masz raport incydentu i potwierdzony cleanup. Budżet 5 USD to alert, nie limit.",
+                  "czas": "3–4 h"
+            }
+      },
+      {
+            "id": "stage-7",
+            "short": "E7",
+            "track": "iac",
+            "title": "ETAP 7: Terraform, CI/CD, bezpieczeństwo i niezawodność",
+            "subtitle": "6–8 tygodni • ok. 50–65 h",
+            "objective": "Przechodzisz od ręcznego tworzenia zasobów do powtarzalnej, przeglądanej i kontrolowanej zmiany infrastruktury. Uczysz się planować i bezpiecznie wdrażać zmiany.",
+            "leftTitle": "Terraform, remote state, moduły, GitHub Actions, OIDC, skan IaC i podstawy reliability",
+            "rightTitle": "Pipeline z walidacją i planem, deployment po zatwierdzeniu oraz test drift/rollback",
+            "accent": "from-violet-500 to-fuchsia-600",
+            "lectures": [
+                  {
+                        "id": "e7-l1",
+                        "type": "lecture",
+                        "title": "Terraform: HCL, provider, resource, data i output",
+                        "badge": "Terraform",
+                        "desc": "Poznaj init, fmt, validate, plan, apply, destroy, variables, locals, outputs, data sources, dependencies i lifecycle. Zrozum, że plan trzeba przeczytać, a nie tylko nacisnąć apply.",
+                        "wynik": "Potrafisz wyjaśnić każdą część małej konfiguracji Terraform.",
+                        "czas": "2 h",
+                        "seq": 1,
+                        "priority": true
+                  },
+                  {
+                        "id": "e7-l2",
+                        "type": "lecture",
+                        "title": "State, drift, import i bezpieczny backend S3",
+                        "badge": "Terraform",
+                        "desc": "Poznaj state, drift, refresh, import i ryzyko ręcznych zmian. Dla S3 backend używaj `use_lockfile = true`, versioning i szyfrowania. DynamoDB-based state locking jest deprecated w aktualnej dokumentacji — nie buduj nowego planu na tym wariancie.",
+                        "wynik": "Diagram lokalny vs remote state i procedura bezpiecznej migracji.",
+                        "czas": "90 min",
+                        "seq": 2,
+                        "priority": true
+                  },
+                  {
+                        "id": "e7-l3",
+                        "type": "lecture",
+                        "title": "Moduły, środowiska i granice state",
+                        "badge": "Terraform",
+                        "desc": "Poznaj moduły wejściowe/wyjściowe, version constraints i strukturę repo. Dla dev/prod preferuj jawny rozdział katalogów/state i osobne uprawnienia; workspaces nie są automatycznym mechanizmem izolacji bezpieczeństwa.",
+                        "wynik": "Struktura projektu z modułem sieci i oddzielnymi środowiskami.",
+                        "czas": "90 min",
+                        "seq": 3
+                  },
+                  {
+                        "id": "e7-l4",
+                        "type": "lecture",
+                        "title": "GitHub Actions: workflow, jobs, artifacts i environments",
+                        "badge": "CI/CD",
+                        "desc": "Poznaj trigger, job, step, runner, cache, artifacts, PR checks i environment protection. Workflow powinien wykonywać fmt/validate/plan przed zatwierdzeniem.",
+                        "wynik": "Schemat CI pipeline i wyjaśnienie, co blokuje merge.",
+                        "czas": "75 min",
+                        "seq": 4
+                  },
+                  {
+                        "id": "e7-l5",
+                        "type": "lecture",
+                        "title": "OIDC do AWS, role i sekrety w CI/CD",
+                        "badge": "Bezpieczeństwo",
+                        "desc": "Poznaj federację GitHub → AWS przez OIDC, trust policy ograniczoną do konkretnego repo/branch/environment oraz krótkotrwałe credentials. Nie przechowuj stałych access keys jako domyślnego sekretu.",
+                        "wynik": "Potrafisz wyjaśnić przepływ tokena OIDC i zasadę least privilege.",
+                        "czas": "75 min",
+                        "seq": 5,
+                        "priority": true
+                  },
+                  {
+                        "id": "e7-l6",
+                        "type": "lecture",
+                        "title": "Skan IaC, logowanie, backup i podstawy Kubernetes",
+                        "badge": "Wykład",
+                        "desc": "Poznaj Trivy config/Checkov na poziomie użycia, CloudWatch logs/alarms, backup restore, RTO/RPO. Kubernetes tylko na poziomie Pod, Deployment, Service, Ingress, ConfigMap/Secret i probes — bez service mesh.",
+                        "wynik": "Lista ryzyk IaC i podstawowych obiektów K8s; umiesz określić co jest poza zakresem na tym etapie.",
+                        "czas": "90 min",
+                        "seq": 6
+                  }
+            ],
+            "labs": [
+                  {
+                        "id": "e7-x1",
+                        "type": "cloud",
+                        "title": "Terraform: utwórz sieć i małą instancję testową",
+                        "badge": "Terraform",
+                        "desc": "Zapisz w Terraformie VPC/subnet/route/security group i mały zasób compute, jeśli budżet pozwala. Wykonaj fmt, validate, plan, apply i destroy; przejrzyj plan przed zmianą.",
+                        "wynik": "Repo odtwarza zasoby i kończy się czystym destroy bez pozostawionych kosztów.",
+                        "czas": "2–3 h",
+                        "seq": 7,
+                        "priority": true
+                  },
+                  {
+                        "id": "e7-x2",
+                        "type": "cloud",
+                        "title": "S3 remote state: versioning, encryption i use_lockfile",
+                        "badge": "Terraform",
+                        "desc": "Utwórz osobny bucket backendu, włącz versioning i szyfrowanie, skonfiguruj S3 backend `use_lockfile = true`, ogranicz IAM i przetestuj blokadę stanu. Nie dodawaj nowej tabeli DynamoDB do locking.",
+                        "wynik": "Remote state działa, wersje są widoczne, a blokada zapobiega równoczesnej modyfikacji.",
+                        "czas": "90 min",
+                        "seq": 8
+                  },
+                  {
+                        "id": "e7-x3",
+                        "type": "cloud",
+                        "title": "Terraform drift: ręczna zmiana, plan i naprawa",
+                        "badge": "Terraform",
+                        "desc": "Zmień bezpośrednio bezpieczny parametr testowego zasobu w konsoli. Uruchom plan, wyjaśnij drift i przywróć stan przez kod. Nie wykonuj destrukcyjnych zmian w zasobach innych niż labowe.",
+                        "wynik": "Plan wykrywa rozbieżność, repo wraca do oczekiwanego stanu.",
+                        "czas": "60 min",
+                        "seq": 9
+                  },
+                  {
+                        "id": "e7-x4",
+                        "type": "cloud",
+                        "title": "Terraform import i refaktoryzacja do modułu",
+                        "badge": "Terraform",
+                        "desc": "Zaimportuj zasób testowy lub przećwicz import lokalnie w bezpiecznym środowisku. Przenieś konfigurację do modułu i sprawdź, że plan nie proponuje niezamierzonego odtworzenia.",
+                        "wynik": "Notatka z importem, adresacją resource i wyjaśnieniem zmian w state.",
+                        "czas": "90 min",
+                        "seq": 10
+                  },
+                  {
+                        "id": "e7-x5",
+                        "type": "cloud",
+                        "title": "GitHub Actions: fmt, validate, test i plan na Pull Request",
+                        "badge": "CI/CD",
+                        "desc": "Zbuduj workflow, który na PR uruchamia fmt, validate, testy skryptów i terraform plan. Dodaj artefakt z planem; nie uruchamiaj automatycznego apply na każdym PR.",
+                        "wynik": "Status checks blokują merge przy błędzie, a plan jest widoczny do review.",
+                        "czas": "2 h",
+                        "seq": 11,
+                        "priority": true
+                  },
+                  {
+                        "id": "e7-x6",
+                        "type": "cloud",
+                        "title": "GitHub OIDC: zatwierdzony apply przez AWS role",
+                        "badge": "CI/CD",
+                        "desc": "Skonfiguruj OIDC trust relationship ograniczony do repozytorium i environment. Apply uruchamiaj po merge/approval do dedykowanego środowiska, z minimalnymi uprawnieniami i logiem.",
+                        "wynik": "Pipeline uzyskuje tymczasowe credentials; repo nie zawiera stałego klucza AWS.",
+                        "czas": "2 h",
+                        "seq": 12,
+                        "priority": true
+                  },
+                  {
+                        "id": "e7-x7",
+                        "type": "cloud",
+                        "title": "Trivy config: wykryj i napraw błędne ustawienia",
+                        "badge": "Bezpieczeństwo",
+                        "desc": "Wprowadź w labie celowo nadmiernie otwarty port i publiczny bucket, przeskanuj konfigurację, napraw i ponów skan. Traktuj wynik skanera jako wskazówkę do weryfikacji, nie magiczne potwierdzenie bezpieczeństwa.",
+                        "wynik": "Raport przed/po i czysty wynik uzasadniony przeglądem konfiguracji.",
+                        "czas": "60 min",
+                        "seq": 13
+                  },
+                  {
+                        "id": "e7-x8",
+                        "type": "cloud",
+                        "title": "Kubernetes fundamentals: deployment, service i rollback",
+                        "badge": "Kubernetes",
+                        "desc": "Na kind/minikube uruchom 2 repliki, Service, readiness/liveness probe. Zmień błędnie ścieżkę probe, przeanalizuj rollout i wykonaj rollback. To wprowadzenie, nie osobna specjalizacja K8s.",
+                        "wynik": "Działający deployment, logi i demonstracja rollbacku.",
+                        "czas": "2 h",
+                        "seq": 14
+                  },
+                  {
+                        "id": "e7-x9",
+                        "type": "cloud",
+                        "title": "Ansible vs Terraform — dobierz narzędzie do zadania",
+                        "badge": "Automatyzacja",
+                        "desc": "Dla pięciu zadań zdecyduj, czy odpowiada za nie Terraform, Ansible, skrypt czy pipeline. Napisz krótkie uzasadnienie: provisioning vs konfiguracja vs operacja.",
+                        "wynik": "Tabela 5 decyzji architektonicznych i repo, w którym narzędzia nie dublują odpowiedzialności.",
+                        "czas": "45 min",
+                        "seq": 15
+                  }
+            ],
+            "gate": {
+                  "id": "stage-7-gate",
+                  "type": "gate",
+                  "title": "Bramka E7: kontrolowana zmiana infrastruktury",
+                  "desc": "Z pustego repo uruchom pipeline: format, validate, test, skan config i plan na PR. Po review/approval pipeline ma użyć OIDC do AWS i wdrożyć małe środowisko. Pokaż remote state S3 z lockfile, wykryj drift, a na końcu wykonaj kontrolowany destroy.",
+                  "wynik": "Cały proces jest odtwarzalny, bez long-lived AWS keys, z czytelnym planem, minimalnymi uprawnieniami, raportem skanera i cleanup.",
+                  "czas": "3–4 h"
+            }
+      },
+      {
+            "id": "stage-8",
+            "short": "E8",
+            "track": "career",
+            "title": "ETAP 8: Portfolio, rekrutacja i przejście NOC → Cloud Engineer",
+            "subtitle": "4–6 tygodni • ok. 35–45 h",
+            "objective": "Zamiast trzech płytkich tutoriali tworzysz dwa obronione projekty: jeden NOC/monitoring i jeden AWS/IaC. Uczysz się opowiadać o awariach, decyzjach, kosztach i ograniczeniach.",
+            "leftTitle": "Dwa projekty, diagramy, runbooki, post-mortem, CV, rozmowy i plan rozwoju",
+            "rightTitle": "Repozytoria, demonstracja live/recorded, aplikacje i plan rozwoju po zatrudnieniu",
+            "accent": "from-fuchsia-500 to-pink-600",
+            "lectures": [
+                  {
+                        "id": "e8-l1",
+                        "type": "lecture",
+                        "title": "Jak wygląda rekrutacja NOC L1 i co pokazać w CV",
+                        "badge": "Kariera",
+                        "desc": "Analizuj oferty pod kątem obowiązków, nie samej nazwy. Szukaj: Junior NOC, NOC Operator, Infrastructure Monitoring, IT Operations L1, Network Support, Service Operations. Zwróć uwagę na zmianowość i wymagany język.",
+                        "wynik": "Tabela 10 ofert: powtarzające się wymagania, braki i słowa kluczowe CV.",
+                        "czas": "90 min",
+                        "seq": 1,
+                        "priority": true
+                  },
+                  {
+                        "id": "e8-l2",
+                        "type": "lecture",
+                        "title": "Rozmowa techniczna NOC: odpowiedzi metodą diagnostyczną",
+                        "badge": "Kariera",
+                        "desc": "Ćwicz wyjaśnianie: brak internetu, DNS failure, packet loss, connection timeout, host down, disk full, CPU high, usługa HTTP 5xx, konto zablokowane i alert false positive. Zawsze przedstawiaj kolejność testów.",
+                        "wynik": "10 odpowiedzi ustnych po 2–3 minuty, bez recytowania definicji.",
+                        "czas": "90 min",
+                        "seq": 2,
+                        "priority": true
+                  },
+                  {
+                        "id": "e8-l3",
+                        "type": "lecture",
+                        "title": "Portfolio techniczne: README, diagram, koszty i runbook",
+                        "badge": "Portfolio",
+                        "desc": "Każde repo ma cel, architekturę, instrukcję uruchomienia i teardown, wersje narzędzi, koszt/ryzyko, screeny bez sekretów, testy, ograniczenia i procedurę awarii.",
+                        "wynik": "Szablon README używany w obu projektach.",
+                        "czas": "60 min",
+                        "seq": 3
+                  },
+                  {
+                        "id": "e8-l4",
+                        "type": "lecture",
+                        "title": "Ścieżka po pierwszej pracy: NOC → Cloud Operations → Cloud Engineer",
+                        "badge": "Kariera",
+                        "desc": "W pierwszej pracy szukaj ekspozycji na monitoring, Linux, sieci, incydenty, zmiany, backup, automatyzację i chmurę. Po zdobyciu doświadczenia operacyjnego rozszerzaj AWS, IaC, bezpieczeństwo i reliability.",
+                        "wynik": "Plan umiejętności na kolejne 12 miesięcy po rozpoczęciu pracy.",
+                        "czas": "45 min",
+                        "seq": 4
+                  }
+            ],
+            "labs": [
+                  {
+                        "id": "e8-p1",
+                        "type": "cloud",
+                        "title": "PROJEKT 1 — NOC Monitoring Lab: Zabbix + incydenty",
+                        "badge": "Portfolio",
+                        "desc": "Udokumentuj monitoring minimum 3 hostów/usług (np. 2 Linux VM i usługa HTTP). Pokaż ICMP/TCP/agent/SNMP jeśli dostępne, dashboard, alerty, recovery, 3 celowe awarie, 3 tickety, 2 runbooki i handover.",
+                        "wynik": "Repo z diagramem, konfiguracją (bez sekretów), screenshotami, raportami incydentów i instrukcją odtworzenia.",
+                        "czas": "6–10 h",
+                        "seq": 5,
+                        "priority": true,
+                        "noc": true
+                  },
+                  {
+                        "id": "e8-p2",
+                        "type": "cloud",
+                        "title": "PROJEKT 2 — AWS Cloud Operations z Terraformem",
+                        "badge": "Portfolio",
+                        "desc": "Zaprojektuj małe środowisko: VPC, prywatna EC2 przez SSM, IAM role, prywatny S3, CloudWatch alarm/logs i CloudTrail. Twórz zasoby Terraformem, skanuj IaC i sprzątaj po demonstracji.",
+                        "wynik": "Repo z kodem, diagramem, planem, raportem skanowania, kosztami i procedurą teardown.",
+                        "czas": "8–12 h",
+                        "seq": 6,
+                        "priority": true
+                  },
+                  {
+                        "id": "e8-p3",
+                        "type": "cloud",
+                        "title": "Post-mortem: opisz jedną awarię od sygnału do wniosku",
+                        "badge": "Portfolio",
+                        "desc": "Wybierz prawdziwą awarię z własnego labu. Opisz wpływ, timeline, detekcję, diagnozę, recovery, root cause, co poszło dobrze i działania zapobiegawcze. Nie udawaj incydentu produkcyjnego.",
+                        "wynik": "Post-mortem na 1–2 strony, który potrafisz obronić na rozmowie.",
+                        "czas": "90 min",
+                        "seq": 7
+                  },
+                  {
+                        "id": "e8-p4",
+                        "type": "cloud",
+                        "title": "Diagram, koszty, security review i cleanup",
+                        "badge": "Portfolio",
+                        "desc": "Do obu projektów dodaj czytelny diagram, listę zasobów, szacunkowe koszty, granice zaufania, przepływy sieciowe, uprawnienia i teardown. Sprawdź repo pod kątem kluczy i danych wrażliwych.",
+                        "wynik": "Oba projekty można odtworzyć i bezpiecznie usunąć; brak sekretów w Git.",
+                        "czas": "2 h",
+                        "seq": 8
+                  },
+                  {
+                        "id": "e8-p5",
+                        "type": "linux",
+                        "title": "CV i LinkedIn: dowody zamiast listy technologii",
+                        "badge": "Kariera",
+                        "desc": "Opisz projekty jako problem → Twoje działanie → mierzalny wynik. Oddziel umiejętności poznane od tych, których użyłeś samodzielnie. Dodaj uczelnię, język angielski, linki do repo i ewentualne doświadczenie.",
+                        "wynik": "Jednostronicowe CV, LinkedIn i dwa repozytoria gotowe do wysłania.",
+                        "czas": "90 min",
+                        "seq": 9,
+                        "priority": true
+                  },
+                  {
+                        "id": "e8-p6",
+                        "type": "linux",
+                        "title": "Próbna rozmowa NOC i Cloud Support po polsku i angielsku",
+                        "badge": "Kariera",
+                        "desc": "Nagraj 30-minutową rozmowę: 8 pytań NOC, 4 Linux/Windows, 4 AWS/Cloud i 2 o projekty. Odpowiadaj po angielsku przynajmniej na część pytań.",
+                        "wynik": "Nagranie, lista 5 luk i ponowne odpowiedzi na pytania, które sprawiły trudność.",
+                        "czas": "60 min",
+                        "seq": 10
+                  },
+                  {
+                        "id": "e8-p7",
+                        "type": "linux",
+                        "title": "Aplikowanie: 5–8 dopasowanych ofert tygodniowo",
+                        "badge": "Kariera",
+                        "desc": "Aplikuj na NOC L1, NOC Operator, Monitoring Operator, IT Operations, Network Support i staże infrastrukturalne. Czytaj wymagania zmianowości, angielskiego i poziomu odpowiedzialności. Prowadź arkusz aplikacji i dostosuj CV.",
+                        "wynik": "Arkusz z aplikacjami, odpowiedziami, brakami i planem poprawy.",
+                        "czas": "co tydzień",
+                        "seq": 11,
+                        "priority": true
+                  },
+                  {
+                        "id": "e8-p8",
+                        "type": "cloud",
+                        "title": "Certyfikaty: decyzja po praktyce, nie przed nią",
+                        "badge": "Certyfikaty",
+                        "desc": "CCNA ma sens, jeśli oferty NOC wymagają solidnej sieciowej podstawy. ITIL 4 Foundation tylko wtedy, gdy powtarza się w ogłoszeniach. AWS CloudOps Engineer Associate rozważ po realnej praktyce operacyjnej AWS; AWS wskazuje około roku doświadczenia jako profil docelowy.",
+                        "wynik": "Decyzja oparta na wymaganiach ofert i lukach, nie na kolekcjonowaniu certyfikatów.",
+                        "czas": "45 min",
+                        "seq": 12
+                  }
+            ],
+            "gate": {
+                  "id": "stage-8-gate",
+                  "type": "gate",
+                  "title": "Bramka E8: portfolio, rozmowa i plan przejścia do Cloud",
+                  "desc": "Pokaż oba projekty bez tutoriala: uruchom monitoring i wywołaj alert, wyjaśnij jeden incydent, pokaż AWS/IaC, plan Terraform, alert CloudWatch i teardown. Obróć diagram, koszty i uprawnienia. Następnie przeprowadź rozmowę próbną i wyślij dopasowane aplikacje.",
+                  "wynik": "Dwa kompletne repo, CV, LinkedIn, dwa post-mortem/runbooki, próbna rozmowa i arkusz aplikacji. Cel: wejść do NOC/operations, a nie deklarować gotowość na mid Cloud Engineer.",
+                  "czas": "wg portfolio"
+            }
+      }
+];
+
+    const SKIPPED_ITEMS = [
+      "Nie ucz się całego CCNA tylko po to, by „odhaczyć certyfikat”. Priorytetem są TCP/IP, subnetting, VLAN, routing, DNS/DHCP, ACL/firewall, VPN i troubleshooting. STP/EtherChannel oraz szczegóły protokołów producenta zostaw na później, chyba że oferta NOC ich wymaga.",
+      "Nie pomijaj IPv6. Wykonaj jeden dual-stack lab i rozumiej Neighbor Discovery. Nie musisz od razu konfigurować zaawansowanego routingu IPv6.",
+      "Nie traktuj BGP jako zamiennika OSPF w każdej sieci. Poznaj ideę OSPF w sieciach wewnętrznych i BGP w wymianie tras/połączeniach hybrydowych, np. VPN lub Direct Connect.",
+      "Nie buduj drogich środowisk AWS jako stałego labu. NAT Gateway, ALB, RDS, EBS i publiczne IPv4 mogą generować koszty. Budżet jest alarmem, nie limitem wydatków. Każdy lab kończ cleanupem i sprawdzeniem Billing/Cost Explorer.",
+      "Nie twórz długowiecznych IAM access keys jako domyślnej metody dla użytkownika i workload. Poznaj IAM Identity Center / federację / role / tymczasowe credentials. Klucze są wyjątkiem, nie standardem.",
+      "Nie ucz się DynamoDB locking jako nowego domyślnego rozwiązania Terraform S3 backend. W aktualnej dokumentacji `dynamodb_table` jest deprecated; użyj S3 `use_lockfile = true`.",
+      "Nie zaczynaj od Kubernetes, service mesh, Helm, ArgoCD, multi-cloud, zaawansowanego BGP, SIEM/SOC czy zaawansowanego Pythona. Najpierw Linux, sieci, monitoring, operacje i AWS fundamentals.",
+      "Nie uznawaj kursu/wideo za ukończoną umiejętność. Każdy kluczowy temat musi mieć własny lab, kontrolowaną awarię, raport i próbę wykonania bez instrukcji.",
+      "NOC to nie SOC. Poznaj podstawy bezpieczeństwa i umiejętność eskalacji podejrzanego zdarzenia, ale nie rozbudowuj tej roadmapy w kierunku threat hunting/SIEM, jeśli nie zmienisz celu zawodowego.",
+      "Nie aplikuj wyłącznie na stanowiska z nazwą „NOC Engineer”. Szukaj też NOC L1, NOC Operator, Monitoring Operator, IT Operations, Infrastructure Monitoring, Network Support i staży administratora sieci/systemów."
+];
+
+    const RESOURCES = [
+      {
+            "stage": "E1",
+            "name": "Jeremy’s IT Lab — CCNA / Networking",
+            "note": "Wykorzystuj wybiórczo do sieci; nie musisz przerabiać całego programu egzaminacyjnego.",
+            "url": "https://www.youtube.com/playlist?list=PLxbwE86jKRgMpuZuLBivzlM8s2Dk5lXBQ"
+      },
+      {
+            "stage": "E1",
+            "name": "Practical Networking — Subnetting Mastery",
+            "note": "Dobre materiały do zrozumienia subnettingu i VLSM; ćwicz obliczenia bez kalkulatora.",
+            "url": "https://www.youtube.com/playlist?list=PLIFyRwBY_4bQUE4IB5c4VPRyDoLgOdExE"
+      },
+      {
+            "stage": "E1",
+            "name": "Wireshark User’s Guide",
+            "note": "Oficjalny podręcznik do filtrowania i czytania capture; używaj tylko własnego ruchu laboratoryjnego.",
+            "url": "https://www.wireshark.org/docs/wsug_html_chunked/"
+      },
+      {
+            "stage": "E2",
+            "name": "Ubuntu Server Guide",
+            "note": "Dokumentacja serwerowa do usług, sieci, użytkowników i administracji.",
+            "url": "https://ubuntu.com/server/docs"
+      },
+      {
+            "stage": "E2",
+            "name": "Microsoft Learn — PowerShell",
+            "note": "Oficjalna dokumentacja PowerShell, obiektów, pipeline i skryptów.",
+            "url": "https://learn.microsoft.com/en-us/powershell/scripting/overview"
+      },
+      {
+            "stage": "E2",
+            "name": "Microsoft Learn — Active Directory DS",
+            "note": "Oficjalne materiały o AD DS, domenach, kontrolerach domeny i zarządzaniu tożsamością.",
+            "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview"
+      },
+      {
+            "stage": "E3",
+            "name": "Zabbix — Quickstart / Documentation",
+            "note": "Oficjalna dokumentacja hostów, itemów, triggerów, agentów i dashboardów.",
+            "url": "https://www.zabbix.com/documentation/current/en/manual/quickstart"
+      },
+      {
+            "stage": "E3",
+            "name": "Zabbix — Network discovery",
+            "note": "Uwaga: discovery może skanować IP i dostępność usług/SNMP, ale samo w sobie nie tworzy mapy topologii.",
+            "url": "https://www.zabbix.com/documentation/current/en/manual/discovery/network_discovery"
+      },
+      {
+            "stage": "E3",
+            "name": "RFC 3414 — SNMPv3 User-based Security Model",
+            "note": "Źródło do zrozumienia bezpieczeństwa SNMPv3; na produkcji unikaj community string SNMPv2c bez ochrony.",
+            "url": "https://www.rfc-editor.org/rfc/rfc3414"
+      },
+      {
+            "stage": "E3",
+            "name": "Przykład oferty Junior NOC — MIŚOT Katowice",
+            "note": "Przykład realnych obowiązków: monitoring, alarmy, diagnostyka, zgłoszenia i gotowość do zmian. Oferta może wygasnąć — używaj do analizy wymagań, nie jako obietnicy dostępności.",
+            "url": "https://www.pracuj.pl/praca/mlodszy-specjalista-specjalistka-i-linii-wsparcia-noc-katowice%2Coferta%2C1005231223"
+      },
+      {
+            "stage": "E3",
+            "name": "PKP Informatyka — NOC1 (przykład wymagań) ",
+            "note": "Przykład zakresu: monitoring, procedury, podstawowa analiza, TCP/IP, Linux/Windows i skrypty. Lokalizacja ogłoszenia: Ostróda.",
+            "url": "https://www.pkp-informatyka.pl/mlodszy-administrator-ds-monitorowania-infrastruktury-it-noc1/"
+      },
+      {
+            "stage": "E3",
+            "name": "Przykład Junior Network Operations Engineer — Katowice",
+            "note": "Przykład: initial incident triage, analiza alertów, troubleshooting, tickety, dokumentacja i podstawowe zmiany sieciowe.",
+            "url": "https://pl.indeed.com/viewjob?jk=1a812e15dd5d85a2"
+      },
+      {
+            "stage": "E4",
+            "name": "Pro Git — oficjalna książka",
+            "note": "Branching, commit, merge, remote repositories i workflow pracy z kodem.",
+            "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+            "stage": "E4",
+            "name": "Python Tutorial — oficjalna dokumentacja",
+            "note": "Ucz się Python przede wszystkim pod skrypty, API, logi i automatyzację.",
+            "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+            "stage": "E4",
+            "name": "Ansible Getting Started",
+            "note": "Oficjalne wprowadzenie do inventory, playbooków, hostów i idempotencji.",
+            "url": "https://docs.ansible.com/ansible/latest/getting_started/index.html"
+      },
+      {
+            "stage": "E5",
+            "name": "Docker — Get Started",
+            "note": "Oficjalna ścieżka do obrazów, kontenerów, sieci, wolumenów i Compose.",
+            "url": "https://docs.docker.com/get-started/"
+      },
+      {
+            "stage": "E6",
+            "name": "AWS IAM Best Practices",
+            "note": "Preferuj tymczasowe credentials, MFA, least privilege i role dla workloadów.",
+            "url": "https://aws.amazon.com/iam/resources/best-practices/"
+      },
+      {
+            "stage": "E6",
+            "name": "Amazon VPC User Guide",
+            "note": "Dokumentacja VPC, subnetów, route tables, IGW, NAT i endpoints.",
+            "url": "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html"
+      },
+      {
+            "stage": "E6",
+            "name": "Amazon CloudWatch User Guide",
+            "note": "Metryki, logi, alarmy, dashboardy i monitorowanie zasobów.",
+            "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html"
+      },
+      {
+            "stage": "E6",
+            "name": "AWS Budgets — managing costs",
+            "note": "Alert budżetowy nie jest twardym limitem; poznaj opóźnienia danych i Budgets Actions.",
+            "url": "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+      },
+      {
+            "stage": "E7",
+            "name": "Terraform S3 Backend",
+            "note": "Aktualny opis `use_lockfile`; DynamoDB locking jest oznaczone jako deprecated.",
+            "url": "https://developer.hashicorp.com/terraform/language/backend/s3"
+      },
+      {
+            "stage": "E7",
+            "name": "GitHub Actions — OIDC w AWS",
+            "note": "Oficjalna instrukcja połączenia GitHub Actions z AWS przez federację OIDC.",
+            "url": "https://docs.github.com/en/actions/security-for-github-actions/security-hardening-your-deployments/configuring-openid-connect-in-amazon-web-services"
+      },
+      {
+            "stage": "E7/E8",
+            "name": "AWS Certified CloudOps Engineer — Associate",
+            "note": "Opcjonalny certyfikat docelowo po zdobyciu praktyki operacyjnej; AWS opisuje profil kandydata z ok. rokiem doświadczenia.",
+            "url": "https://aws.amazon.com/certification/certified-cloudops-engineer-associate/"
+      }
+];
+
+    // =========================================================
+    // STAN + AUTO-MIGRACJA Z v1 / v2
+    // =========================================================
+    const STORAGE_KEY = 'cloud_noc_cloud_roadmap_v5';
+    const LEGACY_KEYS = ['cloud_siec_roadmap_v4', 'cloud_siec_roadmap_v3', 'cloud_siec_roadmap_v2', 'ccna_cloud_checklist_v1'];
+
+    let state = {
+      checked: {},
+      notes: {},
+      openNotes: {},
+      collapsed: { 'stage-6': true, 'stage-7': true, 'stage-8': true },
+      theme: 'dark',
+      track: 'all',
+      filter: 'all',
+      search: '',
+      bannerDismissed: false,
+      cheatTab: 'cloudmap',
+      ankiCards: []
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          state.checked = p.checked || {};
+          state.notes = p.notes || {};
+          state.collapsed = p.collapsed || state.collapsed;
+          state.theme = p.theme === 'light' ? 'light' : 'dark';
+          state.bannerDismissed = Boolean(p.bannerDismissed);
+          state.ankiCards = Array.isArray(p.ankiCards) ? p.ankiCards : [];
+          return;
+        }
+        // Migracja ze starszego klucza v2 lub v1
+        for (const k of LEGACY_KEYS) {
+          const leg = localStorage.getItem(k);
+          if (leg) {
+            const p = JSON.parse(leg);
+            state.checked = p.checked || {};
+            state.notes = p.notes || {};
+            state.collapsed = { ...state.collapsed, ...(p.collapsed || {}) };
+            state.theme = p.theme === 'light' ? 'light' : 'dark';
+            state.ankiCards = Array.isArray(p.ankiCards) ? p.ankiCards : [];
+            saveState();
+            setTimeout(() => showToast(`Zmigrowano postęp ze starszej wersji (${k})!`, 'success'), 350);
+            return;
+          }
+        }
+      } catch (e) {
+        console.warn('localStorage read error:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          checked: state.checked,
+          notes: state.notes,
+          collapsed: state.collapsed,
+          theme: state.theme,
+          bannerDismissed: state.bannerDismissed,
+          ankiCards: state.ankiCards
+        }));
+      } catch (e) {
+        console.warn('localStorage save error:', e);
+      }
+    }
+
+    // =========================================================
+    // POMOCNIKI
+    // =========================================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function getBadgeClasses(badge) {
+      const map = {
+        'Kluczowe':      'bg-rose-100 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300 border border-rose-200 dark:border-rose-500/30',
+        'Wykład':        'bg-cyan-100 text-cyan-700 dark:bg-cyan-500/15 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-500/30',
+        'Tylko wykład':  'bg-sky-100 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300 border border-sky-200 dark:border-sky-500/30',
+        'Opcjonalnie':   'bg-slate-200 text-slate-700 dark:bg-slate-700/60 dark:text-slate-300 border border-slate-300 dark:border-slate-600',
+        'Spoza kursu':   'bg-violet-100 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300 border border-violet-200 dark:border-violet-500/30',
+        'Packet Tracer': 'bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300 border border-amber-200 dark:border-amber-500/30',
+        'Linux VM':      'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/30',
+        'Anki':          'bg-yellow-100 text-yellow-800 dark:bg-yellow-500/15 dark:text-yellow-300 border border-yellow-300 dark:border-yellow-500/30',
+        'Docker':        'bg-sky-100 text-sky-800 dark:bg-sky-500/15 dark:text-sky-300 border border-sky-200 dark:border-sky-500/30',
+        'Cloud':         'bg-indigo-100 text-indigo-800 dark:bg-indigo-500/15 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-500/30',
+        'FinOps':        'bg-teal-100 text-teal-800 dark:bg-teal-500/15 dark:text-teal-300 border border-teal-200 dark:border-teal-500/30',
+        'Python':        'bg-teal-100 text-teal-800 dark:bg-teal-500/15 dark:text-teal-300 border border-teal-200 dark:border-teal-500/30',
+        'Git':           'bg-orange-100 text-orange-800 dark:bg-orange-500/15 dark:text-orange-300 border border-orange-200 dark:border-orange-500/30',
+        'Windows/AD':    'bg-blue-100 text-blue-800 dark:bg-blue-500/15 dark:text-blue-300 border border-blue-200 dark:border-blue-500/30',
+        'SQL':           'bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300 border border-amber-200 dark:border-amber-500/30',
+        'ITIL':          'bg-purple-100 text-purple-800 dark:bg-purple-500/15 dark:text-purple-300 border border-purple-200 dark:border-purple-500/30',
+        'Azure podstawy':'bg-sky-100 text-sky-800 dark:bg-sky-500/15 dark:text-sky-300 border border-sky-200 dark:border-sky-500/30',
+        'Portfolio':     'bg-fuchsia-100 text-fuchsia-800 dark:bg-fuchsia-500/15 dark:text-fuchsia-300 border border-fuchsia-200 dark:border-fuchsia-500/30',
+        'Kariera':       'bg-purple-100 text-purple-800 dark:bg-purple-500/15 dark:text-purple-300 border border-purple-200 dark:border-purple-500/30',
+        'NOC':           'bg-orange-100 text-orange-800 dark:bg-orange-500/15 dark:text-orange-300 border border-orange-200 dark:border-orange-500/30',
+        'Zabbix':        'bg-orange-100 text-orange-800 dark:bg-orange-500/15 dark:text-orange-300 border border-orange-200 dark:border-orange-500/30',
+        'Wireshark':     'bg-blue-100 text-blue-800 dark:bg-blue-500/15 dark:text-blue-300 border border-blue-200 dark:border-blue-500/30',
+        'PowerShell':    'bg-blue-100 text-blue-800 dark:bg-blue-500/15 dark:text-blue-300 border border-blue-200 dark:border-blue-500/30',
+        'Bash':          'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/30',
+        'API':           'bg-cyan-100 text-cyan-800 dark:bg-cyan-500/15 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-500/30',
+        'Ansible':       'bg-rose-100 text-rose-800 dark:bg-rose-500/15 dark:text-rose-300 border border-rose-200 dark:border-rose-500/30',
+        'AWS Network':   'bg-indigo-100 text-indigo-800 dark:bg-indigo-500/15 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-500/30',
+        'AWS Security':  'bg-indigo-100 text-indigo-800 dark:bg-indigo-500/15 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-500/30',
+        'AWS Compute':   'bg-indigo-100 text-indigo-800 dark:bg-indigo-500/15 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-500/30',
+        'AWS Storage':   'bg-indigo-100 text-indigo-800 dark:bg-indigo-500/15 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-500/30',
+        'AWS Observability':'bg-indigo-100 text-indigo-800 dark:bg-indigo-500/15 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-500/30',
+        'Bash':          'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/30'
+      };
+      return map[badge] || 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300';
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      const colors = { success: 'bg-emerald-600', error: 'bg-rose-600', info: 'bg-slate-800 dark:bg-slate-700' };
+      el.className = `toast-enter px-4 py-2.5 rounded-xl text-xs font-medium text-white shadow-lg pointer-events-auto ${colors[type] || colors.info}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.25s'; setTimeout(() => el.remove(), 250); }, 2700);
+    }
+
+    function copyCommand(text, btn) {
+      const fallback = (val) => {
+        const ta = document.createElement('textarea');
+        ta.value = val; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.focus(); ta.select();
+        let ok = false; try { ok = document.execCommand('copy'); } catch (_) {}
+        ta.remove(); return ok;
+      };
+      const done = () => {
+        showToast('Skopiowano komendę do schowka', 'success');
+        if (btn) {
+          const orig = btn.innerHTML;
+          btn.innerHTML = `<svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`;
+          setTimeout(() => { btn.innerHTML = orig; }, 1400);
+        }
+      };
+      if (fallback(text)) done();
+      else if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).then(done).catch(() => showToast('Błąd kopiowania', 'error'));
+    }
+
+    function applyTheme() {
+      document.documentElement.classList.toggle('dark', state.theme === 'dark');
+    }
+
+    // =========================================================
+    // FILTROWANIE I STATYSTYKI
+    // =========================================================
+    function matchesFilter(item) {
+      const isDone = Boolean(state.checked[item.id]);
+      const q = state.search.trim().toLowerCase();
+      if (q) {
+        const hay = [item.title, item.desc, item.wynik, item.badge, item.cmd, state.notes[item.id]].filter(Boolean).join(' ').toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      switch (state.filter) {
+        case 'lecture': return item.type === 'lecture';
+        case 'pt':      return item.type === 'pt';
+        case 'linux':   return item.type === 'linux';
+        case 'cloud':   return item.type === 'cloud';
+        case 'noc':     return Boolean(item.noc);
+        case 'priority':return Boolean(item.priority);
+        case 'todo':    return !isDone;
+        case 'done':    return isDone;
+        default:        return true;
+      }
+    }
+
+    function updateStats() {
+      const buckets = {
+        lecture: [0, 0], pt: [0, 0], linux: [0, 0], cloud: [0, 0], gate: [0, 0]
+      };
+      let total = 0, totalDone = 0;
+
+      CHECKLIST_DATA.forEach(stage => {
+        const all = [...stage.lectures, ...stage.labs, stage.gate];
+        let sTotal = all.length, sDone = 0;
+        all.forEach(it => {
+          const d = Boolean(state.checked[it.id]);
+          total++; if (d) { totalDone++; sDone++; }
+          const cat = it.type === 'gate' ? 'gate' : it.type;
+          if (buckets[cat]) { buckets[cat][1]++; if (d) buckets[cat][0]++; }
+        });
+        const pct = sTotal ? Math.round((sDone / sTotal) * 100) : 0;
+        const c = document.getElementById(`counter-${stage.id}`);
+        const b = document.getElementById(`bar-${stage.id}`);
+        if (c) c.textContent = `${sDone} / ${sTotal} (${pct}%)`;
+        if (b) b.style.width = `${pct}%`;
+
+        // Pigułka E1–E8 kolorowana po ukończeniu
+        const pill = document.getElementById(`pill-${stage.id}`);
+        if (pill) {
+          pill.classList.toggle('ring-2', pct === 100);
+          pill.classList.toggle('ring-emerald-500/60', pct === 100);
+          pill.title = `${stage.title} — ${sDone}/${sTotal} (${pct}%)`;
+        }
+      });
+
+      const pct = (d, a) => (a ? Math.round((d / a) * 100) : 0);
+      const tPct = pct(totalDone, total);
+      document.getElementById('totalCounter').textContent = `${totalDone} / ${total} ukończonych`;
+      document.getElementById('totalPercent').textContent = `${tPct}%`;
+      document.getElementById('totalBar').style.width = `${tPct}%`;
+
+      Object.entries(buckets).forEach(([k, [d, a]]) => {
+        const p = pct(d, a);
+        const pe = document.getElementById(`cat-${k}-pct`);
+        const be = document.getElementById(`cat-${k}-bar`);
+        const ce = document.getElementById(`cat-${k}-cnt`);
+        if (pe) pe.textContent = `${p}%`;
+        if (be) be.style.width = `${p}%`;
+        if (ce) ce.textContent = `${d} / ${a}`;
+      });
+
+      document.getElementById('ankiCountBadge').textContent = String(state.ankiCards.length);
+    }
+
+    // =========================================================
+    // RENDEROWANIE ETAPÓW I KART
+    // =========================================================
+    function renderStagePills() {
+      const nav = document.getElementById('stagePills');
+      nav.innerHTML = CHECKLIST_DATA.map(s => `
+        <button type="button" id="pill-${s.id}" data-jump="${s.id}" class="px-2 py-1 rounded-md text-[11px] font-mono font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-cyan-500 hover:text-white hover:border-cyan-500 transition cursor-pointer">
+          ${s.short}
+        </button>
+      `).join('');
+    }
+
+    function renderItemCard(item) {
+      const isDone = Boolean(state.checked[item.id]);
+      const noteText = state.notes[item.id] || '';
+      const hasNote = noteText.trim().length > 0;
+      const isNoteOpen = Boolean(state.openNotes[item.id]);
+
+      const cmdBlock = item.cmd ? `
+        <div class="mt-2.5 flex items-center justify-between gap-2 rounded-lg bg-slate-900 dark:bg-slate-950 border border-slate-700/80 px-3 py-2">
+          <code class="cmd-scroll font-mono text-[11px] text-emerald-300 overflow-x-auto whitespace-nowrap">${escapeHtml(item.cmd)}</code>
+          <button type="button" data-copy="${escapeHtml(item.cmd)}" class="shrink-0 p-1 rounded text-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer" title="Kopiuj komendę">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+          </button>
+        </div>` : '';
+
+      const linkBlock = item.link ? `
+        <a href="${escapeHtml(item.link)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300 border border-blue-200 dark:border-blue-500/30 hover:underline">
+          <span>↗</span>${escapeHtml(item.linkLabel || 'Kurs / Link')}
+        </a>` : '';
+
+      const newBadge = item.isNew ? `<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300">★ v3</span>` : '';
+      const seqBadge = item.seq ? `<span class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-slate-200 dark:bg-slate-700 text-[11px] font-bold text-slate-700 dark:text-slate-200" title="Kolejność w etapie">${item.seq}</span>` : '';
+      const czasBadge = item.czas ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 dark:bg-slate-700/60 text-slate-600 dark:text-slate-300">⏱ ${escapeHtml(item.czas)}</span>` : '';
+
+      return `
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 hover:border-cyan-400/50 dark:hover:border-cyan-500/40 p-3.5 transition ${isDone ? 'opacity-65' : ''}">
+          <div class="flex items-start gap-3">
+            <input type="checkbox" id="chk-${item.id}" data-id="${item.id}" class="custom-checkbox ${item.type}" ${isDone ? 'checked' : ''} />
+            <div class="flex-1 min-w-0">
+              <div class="flex items-start justify-between gap-2">
+                <label for="chk-${item.id}" class="text-sm font-semibold leading-snug cursor-pointer ${isDone ? 'line-through text-slate-500 dark:text-slate-400' : 'text-slate-800 dark:text-slate-100'}">${escapeHtml(item.title)}</label>
+                <button type="button" data-note-toggle="${item.id}" class="shrink-0 p-1 rounded-md cursor-pointer ${hasNote ? 'text-amber-500 hover:bg-amber-500/10' : 'text-slate-400 hover:text-slate-600 dark:hover:text-slate-200'}" title="${hasNote ? 'Edytuj notatkę' : 'Dodaj notatkę'}">
+                  <svg class="w-4 h-4" fill="${hasNote ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                </button>
+              </div>
+              <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
+                ${seqBadge}
+                <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold ${getBadgeClasses(item.badge)}">${escapeHtml(item.badge)}</span>
+                ${newBadge}
+                ${czasBadge}
+                ${linkBlock}
+                ${hasNote ? '<span class="text-[11px] text-amber-600 dark:text-amber-400 font-medium">• Notatka</span>' : ''}
+              </div>
+              <div class="mt-2.5 space-y-2">
+                <div>
+                  <p class="text-[11px] font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">Co zrobić</p>
+                  <p class="mt-0.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">${escapeHtml(item.desc)}</p>
+                </div>
+                ${item.wynik ? `<div class="rounded-lg border border-emerald-200/80 dark:border-emerald-800/50 bg-emerald-50/70 dark:bg-emerald-950/25 px-2.5 py-2">
+                  <p class="text-[11px] font-bold uppercase tracking-wide text-emerald-600 dark:text-emerald-400">Wynik</p>
+                  <p class="mt-0.5 text-xs leading-relaxed text-emerald-900/90 dark:text-emerald-100/90">${escapeHtml(item.wynik)}</p>
+                </div>` : ''}
+              </div>
+              ${cmdBlock}
+              <div id="note-box-${item.id}" class="${isNoteOpen ? 'mt-3' : 'hidden'}">
+                <textarea data-note-input="${item.id}" rows="2" placeholder="Twoja notatka (zapis automatyczny)..." class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-cyan-500/40 resize-y">${escapeHtml(noteText)}</textarea>
+              </div>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function renderStages() {
+      const container = document.getElementById('stagesContainer');
+      const emptyState = document.getElementById('emptyState');
+      let html = '';
+      let visibleCount = 0;
+
+      CHECKLIST_DATA.forEach(stage => {
+        if (state.track !== 'all' && stage.track !== state.track) return;
+        const items = [...stage.lectures, ...stage.labs].filter(matchesFilter).sort((a, b) => (a.seq || 999) - (b.seq || 999));
+        const showGate = matchesFilter(stage.gate);
+        if (!items.length && !showGate) return;
+        visibleCount++;
+
+        const isCollapsed = Boolean(state.collapsed[stage.id]);
+        const gateDone = Boolean(state.checked[stage.gate.id]);
+
+        const itemsHtml = items.length ? items.map(renderItemCard).join('') : `<p class="col-span-full text-xs italic text-slate-400 py-2">Brak pozycji dla aktywnego filtra.</p>`;
+        const gateHtml = showGate ? `
+          <div class="mt-5 rounded-xl border border-violet-200 dark:border-violet-800/60 bg-violet-50/70 dark:bg-violet-950/25 px-4 py-3">
+            <div class="flex items-start gap-3">
+              <input type="checkbox" id="chk-${stage.gate.id}" data-id="${stage.gate.id}" class="custom-checkbox gate" ${gateDone ? 'checked' : ''} />
+              <label for="chk-${stage.gate.id}" class="text-sm font-semibold leading-snug cursor-pointer ${gateDone ? 'line-through text-violet-500/70' : 'text-violet-900 dark:text-violet-200'}">
+                🏁 ${escapeHtml(stage.gate.title)}
+              </label>
+            </div>
+            ${stage.gate.desc ? `<div class="mt-2.5 ml-7 space-y-2">
+              <p class="text-xs leading-relaxed text-violet-900/90 dark:text-violet-100/90"><span class="font-bold">Co zrobić: </span>${escapeHtml(stage.gate.desc)}</p>
+              ${stage.gate.wynik ? `<p class="text-xs leading-relaxed text-emerald-800 dark:text-emerald-300"><span class="font-bold">Wynik: </span>${escapeHtml(stage.gate.wynik)}</p>` : ''}
+              ${stage.gate.czas ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-violet-100 dark:bg-violet-900/40 text-violet-700 dark:text-violet-300">⏱ ${escapeHtml(stage.gate.czas)}</span>` : ''}
+            </div>` : ''}
+          </div>` : '';
+
+        html += `
+          <section id="${stage.id}" class="scroll-mt-32 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
+            <button type="button" data-stage-toggle="${stage.id}" class="w-full px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-left hover:bg-slate-50 dark:hover:bg-slate-800/40 transition cursor-pointer">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="w-1.5 h-10 rounded-full bg-gradient-to-b ${stage.accent} shrink-0"></span>
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h2 class="text-sm sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white">${escapeHtml(stage.title)}</h2>
+                    <span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">${escapeHtml(stage.subtitle)}</span>
+                  </div>
+                  <p class="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">${escapeHtml(stage.objective || '')}</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 sm:min-w-[200px] justify-end">
+                <div class="flex-1 sm:w-28">
+                  <div class="text-[11px] font-mono text-slate-500 dark:text-slate-400 mb-1"><span id="counter-${stage.id}">0 / 0 (0%)</span></div>
+                  <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                    <div id="bar-${stage.id}" class="h-full bg-gradient-to-r ${stage.accent} rounded-full transition-all duration-300" style="width:0%"></div>
+                  </div>
+                </div>
+                <svg class="w-5 h-5 text-slate-400 transition-transform duration-200 shrink-0 ${isCollapsed ? '' : 'rotate-180'}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </div>
+            </button>
+            <div class="accordion-content ${isCollapsed ? 'collapsed' : ''}">
+              <div class="accordion-inner">
+                <div class="px-5 pb-5 pt-2 border-t border-slate-100 dark:border-slate-800/80">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">
+                      <p><span class="font-semibold text-slate-700 dark:text-slate-200">Zakres:</span> ${escapeHtml(stage.leftTitle || '')}</p>
+                      <p class="mt-0.5"><span class="font-semibold text-slate-700 dark:text-slate-200">Praktyka:</span> ${escapeHtml(stage.rightTitle || '')}</p>
+                    </div>
+                    <span class="text-[11px] font-mono text-slate-400">pozycji: ${items.length}</span>
+                  </div>
+                  <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                    ${itemsHtml}
+                  </div>
+                  ${gateHtml}
+                </div>
+              </div>
+            </div>
+          </section>`;
+      });
+
+      container.innerHTML = html;
+      emptyState.classList.toggle('hidden', visibleCount > 0);
+      updateStats();
+    }
+
+    function renderStaticSections() {
+      document.getElementById('skippedList').innerHTML = SKIPPED_ITEMS.map(it =>
+        `<li class="flex items-start gap-2.5"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-slate-400 shrink-0"></span><span>${escapeHtml(it)}</span></li>`
+      ).join('');
+
+      document.getElementById('resourcesList').innerHTML = RESOURCES.map(r => `
+        <a href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer" class="group rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 p-3.5 hover:border-indigo-400/60 transition flex flex-col gap-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300">${escapeHtml(r.stage)}</span>
+            <span class="text-xs text-slate-400 group-hover:text-indigo-500">↗</span>
+          </div>
+          <div class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100">${escapeHtml(r.name)}</div>
+          <div class="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">${escapeHtml(r.note)}</div>
+        </a>`).join('');
+
+      if (state.bannerDismissed) document.getElementById('upgradeBanner').classList.add('hidden');
+    }
+
+    // =========================================================
+    // ŚCIĄGI (MODAL)
+    // =========================================================
+    function renderCheatsTab(tab) {
+      state.cheatTab = tab;
+      document.querySelectorAll('.cheat-tab').forEach(btn => {
+        const active = btn.dataset.cheatTab === tab;
+        btn.className = active
+          ? 'cheat-tab px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer bg-indigo-600 text-white'
+          : 'cheat-tab px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
+      });
+      const body = document.getElementById('cheatsBody');
+      if (tab === 'cloudmap') {
+        body.innerHTML = `
+          <div class="rounded-lg bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 p-3 text-xs text-amber-900 dark:text-amber-200">
+            <strong>Uwaga (korekta ze starej notatki!):</strong> Klasyczne ACL Cisco są bezstanowe, a AWS NACL również są bezstanowe; Security Groups są stanowe. To podobieństwo funkcji, nie idealny odpowiednik 1:1 — różni się zakres i model reguł. Azure NSG są stanowe.
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead><tr class="border-b border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400">
+                <th class="py-2 pr-3">CCNA / On-Premise</th><th class="py-2 pr-3">AWS</th><th class="py-2">Azure</th>
+              </tr></thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800 font-mono text-[11px]">
+                <tr><td class="py-2 pr-3 font-sans font-semibold">Sieć prywatna / L3 izolacja</td><td class="py-2 pr-3 text-cyan-600 dark:text-cyan-400">VPC</td><td class="py-2 text-indigo-600 dark:text-indigo-400">VNet</td></tr>
+                <tr><td class="py-2 pr-3 font-sans font-semibold">Subnetting / VLSM (CIDR)</td><td class="py-2 pr-3">Public / Private Subnet</td><td class="py-2">VNet Subnet</td></tr>
+                <tr><td class="py-2 pr-3 font-sans font-semibold">Tablica routingu statycznego</td><td class="py-2 pr-3">Route Table</td><td class="py-2">User Defined Route (UDR)</td></tr>
+                <tr><td class="py-2 pr-3 font-sans font-semibold">PAT / NAT Overload</td><td class="py-2 pr-3 text-emerald-600 dark:text-emerald-400">NAT Gateway</td><td class="py-2">Azure NAT Gateway</td></tr>
+                <tr><td class="py-2 pr-3 font-sans font-semibold">ACL (stateless, nr reguł)</td><td class="py-2 pr-3 text-amber-600 dark:text-amber-400">Network ACL (NACL)</td><td class="py-2">Brak 1:1 (NSG są stateful)</td></tr>
+                <tr><td class="py-2 pr-3 font-sans font-semibold">Firewall stanowy (per VM/NIC)</td><td class="py-2 pr-3">Security Group</td><td class="py-2">Network Security Group (NSG)</td></tr>
+                <tr><td class="py-2 pr-3 font-sans font-semibold">Połączenie sieci bez internetu</td><td class="py-2 pr-3">VPC Peering / PrivateLink</td><td class="py-2">VNet Peering / Private Endpoint</td></tr>
+                <tr><td class="py-2 pr-3 font-sans font-semibold">Tunel IPsec + BGP do biura</td><td class="py-2 pr-3">Site-to-Site VPN / Direct Connect</td><td class="py-2">VPN Gateway / ExpressRoute</td></tr>
+                <tr><td class="py-2 pr-3 font-sans font-semibold">Syslog + SNMP</td><td class="py-2 pr-3">CloudWatch Logs & Metrics</td><td class="py-2">Azure Monitor / Log Analytics</td></tr>
+              </tbody>
+            </table>
+          </div>`;
+      } else if (tab === 'distros') {
+        body.innerHTML = `
+          <div class="rounded-lg border border-cyan-200 dark:border-cyan-800/50 bg-cyan-50/60 dark:bg-cyan-950/20 p-3 text-xs">
+            <strong>Reguła NOC:</strong> zbieraj dowody i testuj warstwami. Ping może być filtrowany, więc brak odpowiedzi ICMP nie dowodzi sam w sobie braku usługi. Nie wykonuj zmian na produkcji bez uprawnień i procedury.
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead><tr class="border-b border-slate-200 dark:border-slate-700 text-slate-500"><th class="py-2 pr-3">Pytanie</th><th class="py-2 pr-3">Linux</th><th class="py-2">Windows</th></tr></thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800 font-mono text-[11px]">
+                <tr><td class="py-2 pr-3 font-sans font-semibold">Adresy/interfejs</td><td class="py-2 pr-3">ip -br addr</td><td class="py-2">ipconfig /all</td></tr>
+                <tr><td class="py-2 pr-3 font-sans font-semibold">Trasa</td><td class="py-2 pr-3">ip route</td><td class="py-2">route print</td></tr>
+                <tr><td class="py-2 pr-3 font-sans font-semibold">DNS</td><td class="py-2 pr-3">dig / resolvectl</td><td class="py-2">nslookup</td></tr>
+                <tr><td class="py-2 pr-3 font-sans font-semibold">Port TCP</td><td class="py-2 pr-3">nc -zv host port</td><td class="py-2">Test-NetConnection host -Port 443</td></tr>
+                <tr><td class="py-2 pr-3 font-sans font-semibold">Porty nasłuchujące</td><td class="py-2 pr-3">ss -tulpen</td><td class="py-2">Get-NetTCPConnection</td></tr>
+                <tr><td class="py-2 pr-3 font-sans font-semibold">Usługi</td><td class="py-2 pr-3">systemctl status</td><td class="py-2">Get-Service</td></tr>
+                <tr><td class="py-2 pr-3 font-sans font-semibold">Logi</td><td class="py-2 pr-3">journalctl</td><td class="py-2">Get-WinEvent</td></tr>
+                <tr><td class="py-2 pr-3 font-sans font-semibold">HTTP/TLS</td><td class="py-2 pr-3">curl -Iv URL</td><td class="py-2">curl.exe -Iv URL</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="rounded-lg border border-slate-200 dark:border-slate-700 p-3 text-xs space-y-1">
+            <strong>Typowa kolejność:</strong>
+            <ol class="list-decimal pl-4 space-y-1 text-slate-600 dark:text-slate-300">
+              <li>Ustal zakres: jeden host, segment czy wielu użytkowników?</li>
+              <li>Sprawdź interfejs, adres, maskę, bramę i trasę powrotną.</li>
+              <li>Sprawdź DNS i rozwiąż nazwę na adres.</li>
+              <li>Przetestuj TCP na właściwym porcie i sprawdź usługę po stronie serwera.</li>
+              <li>Zbierz logi/metryki, zapisz timestamp i dopiero wtedy eskaluj lub naprawiaj.</li>
+            </ol>
+          </div>`;
+      } else {
+        body.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-xl border border-amber-200 dark:border-amber-800/50 bg-amber-50/50 dark:bg-amber-950/20">
+              <div class="font-bold mb-1">1. „Moje Błędy” — najważniejsza talia</div>
+              <p class="text-slate-600 dark:text-slate-400">Każdy istotny błąd z labu zamień w kartę: objaw → hipotezy → test rozstrzygający → bezpieczna naprawa (np. HTTP 5xx mimo ping).</p>
+            </div>
+            <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/40">
+              <div class="font-bold mb-1">2. Diagnostyka NOC (symptom → test)</div>
+              <p class="text-slate-600 dark:text-slate-400">Np. <code class="font-mono">refused</code> vs <code class="font-mono">timeout</code>; ping działa, ale TCP/443 nie; jeden host vs cały segment.</p>
+            </div>
+            <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/40">
+              <div class="font-bold mb-1">3. Procedury, SLA i handover</div>
+              <p class="text-slate-600 dark:text-slate-400">Fiszki mają sprawdzać priorytet, zakres wpływu, minimalny zestaw dowodów, moment eskalacji i kryterium zamknięcia ticketa.</p>
+            </div>
+            <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/40">
+              <div class="font-bold mb-1">4. Fiszki architektoniczne</div>
+              <p class="text-slate-600 dark:text-slate-400">Pytanie „problem biznesowy → jaka usługa?” (np. archiwum raz w roku → S3 Glacier Deep Archive).</p>
+            </div>
+            <div class="sm:col-span-2 p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/40">
+              <div class="font-bold mb-1">5. Mini-talie narzędziowe (po 15–20 kart)</div>
+              <p class="text-slate-600 dark:text-slate-400">Dopiero gdy wejdziesz w dany etap: Git (<code class="font-mono">git reset --soft HEAD~1</code>), Docker (<code class="font-mono">docker logs -f</code>, <code class="font-mono">docker exec -it</code>), Terraform (<code class="font-mono">terraform plan</code>, <code class="font-mono">state list</code>).</p>
+            </div>
+          </div>
+          <div class="rounded-xl border border-indigo-200 dark:border-indigo-800/50 bg-indigo-50/60 dark:bg-indigo-950/25 p-3.5 text-xs space-y-1.5">
+            <div class="font-bold text-indigo-800 dark:text-indigo-200">Zasada nauki z AI (żeby nie wpaść w iluzję kompetencji):</div>
+            <ul class="list-disc pl-4 space-y-1 text-slate-700 dark:text-slate-300">
+              <li>Najpierw napisz mały moduł/sieć/Dockerfile <strong>ręcznie</strong> — błędy budują pamięć mięśniową.</li>
+              <li>Używaj AI jako <strong>recenzenta</strong> („wskaż luki bezpieczeństwa i zbędne koszty w moim kodzie”) albo generatora awarii („zepsuj routing i nie zdradzaj odpowiedzi”).</li>
+              <li>Deleguj AI powtarzalny boilerplate dopiero wtedy, gdy potrafisz sam zdebugować plik stanu (Terraform state) i wytłumaczyć każdą linię na rozmowie.</li>
+            </ul>
+          </div>`;
+      }
+    }
+
+    // =========================================================
+    // ZESZYT „MOJE BŁĘDY” -> ANKI CSV
+    // =========================================================
+    function renderAnkiCards() {
+      const list = document.getElementById('ankiCardsList');
+      document.getElementById('ankiListCount').textContent = String(state.ankiCards.length);
+      document.getElementById('ankiCountBadge').textContent = String(state.ankiCards.length);
+      if (!state.ankiCards.length) {
+        list.innerHTML = `<p class="text-xs italic text-slate-400 text-center py-6">Brak zapisanych fiszek. Dodaj błąd z labu albo załaduj przykłady NOC.</p>`;
+        return;
+      }
+      list.innerHTML = state.ankiCards.map((c, idx) => `
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-3 flex items-start justify-between gap-3 bg-white dark:bg-slate-950/50">
+          <div class="min-w-0 flex-1 space-y-1">
+            <span class="inline-block px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300">${escapeHtml(c.deck)}</span>
+            <div class="text-xs font-semibold text-slate-800 dark:text-slate-100">${escapeHtml(c.front)}</div>
+            <div class="text-xs text-slate-600 dark:text-slate-400">→ ${escapeHtml(c.back)}</div>
+          </div>
+          <button type="button" data-anki-del="${idx}" class="p-1 text-slate-400 hover:text-rose-500 cursor-pointer shrink-0" title="Usuń fiszkę">✕</button>
+        </div>`).join('');
+    }
+
+    function updateFilterAndTrackButtons() {
+      document.querySelectorAll('.track-btn').forEach(btn => {
+        const active = btn.dataset.track === state.track;
+        btn.className = active
+          ? 'track-btn px-3 py-1 rounded-lg text-xs font-semibold transition cursor-pointer bg-indigo-600 text-white shadow-sm'
+          : 'track-btn px-3 py-1 rounded-lg text-xs font-medium transition cursor-pointer bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
+      });
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const active = btn.dataset.filter === state.filter;
+        btn.className = active
+          ? 'filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition cursor-pointer bg-cyan-500 text-white shadow-sm'
+          : 'filter-btn px-2.5 py-1 rounded-lg text-xs font-medium transition cursor-pointer bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
+      });
+    }
+
+    function updateToggleAllLabel() {
+      const visible = CHECKLIST_DATA.filter(s => state.track === 'all' || s.track === state.track);
+      const allCollapsed = visible.length > 0 && visible.every(s => Boolean(state.collapsed[s.id]));
+      document.getElementById('btnToggleAll').textContent = allCollapsed ? 'Rozwiń wszystkie' : 'Zwiń wszystkie';
+    }
+
+    // =========================================================
+    // ZDARZENIA
+    // =========================================================
+    function initEvents() {
+      const stagesContainer = document.getElementById('stagesContainer');
+
+      stagesContainer.addEventListener('change', e => {
+        const chk = e.target.closest('input[type="checkbox"][data-id]');
+        if (!chk) return;
+        const id = chk.dataset.id;
+        state.checked[id] = chk.checked;
+        saveState();
+        if (chk.checked && id.endsWith('-gate')) {
+          showToast('Bramka zaliczona! Świetna robota!', 'success');
+        }
+        renderStages();
+      });
+
+      stagesContainer.addEventListener('click', e => {
+        const copyBtn = e.target.closest('button[data-copy]');
+        if (copyBtn) { e.stopPropagation(); copyCommand(copyBtn.dataset.copy, copyBtn); return; }
+
+        const noteBtn = e.target.closest('button[data-note-toggle]');
+        if (noteBtn) {
+          const id = noteBtn.dataset.noteToggle;
+          state.openNotes[id] = !state.openNotes[id];
+          const box = document.getElementById(`note-box-${id}`);
+          if (box) {
+            box.classList.toggle('hidden', !state.openNotes[id]);
+            box.classList.toggle('mt-3', state.openNotes[id]);
+            if (state.openNotes[id]) box.querySelector('textarea')?.focus();
+          }
+          return;
+        }
+
+        const st = e.target.closest('button[data-stage-toggle]');
+        if (st) {
+          const id = st.dataset.stageToggle;
+          state.collapsed[id] = !state.collapsed[id];
+          saveState();
+          renderStages();
+          updateToggleAllLabel();
+        }
+      });
+
+      stagesContainer.addEventListener('input', e => {
+        const ta = e.target.closest('textarea[data-note-input]');
+        if (!ta) return;
+        state.notes[ta.dataset.noteInput] = ta.value;
+        saveState();
+      });
+
+      // Szybkie skoki E1-E8
+      document.getElementById('stagePills').addEventListener('click', e => {
+        const btn = e.target.closest('button[data-jump]');
+        if (!btn) return;
+        const id = btn.dataset.jump;
+        state.track = 'all';
+        state.filter = 'all';
+        state.collapsed[id] = false;
+        saveState();
+        updateFilterAndTrackButtons();
+        renderStages();
+        updateToggleAllLabel();
+        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      // Tory & filtry
+      document.getElementById('trackGroup').addEventListener('click', e => {
+        const btn = e.target.closest('.track-btn');
+        if (!btn) return;
+        state.track = btn.dataset.track;
+        if (state.track !== 'all') {
+          CHECKLIST_DATA.filter(s => s.track === state.track).forEach(s => { state.collapsed[s.id] = false; });
+        }
+        updateFilterAndTrackButtons();
+        renderStages();
+        updateToggleAllLabel();
+      });
+
+      document.getElementById('filterGroup').addEventListener('click', e => {
+        const btn = e.target.closest('.filter-btn');
+        if (!btn) return;
+        state.filter = btn.dataset.filter;
+        updateFilterAndTrackButtons();
+        renderStages();
+      });
+
+      const searchInput = document.getElementById('searchInput');
+      const btnClearSearch = document.getElementById('btnClearSearch');
+      searchInput.addEventListener('input', e => {
+        state.search = e.target.value;
+        btnClearSearch.classList.toggle('hidden', !state.search);
+        renderStages();
+      });
+      btnClearSearch.addEventListener('click', () => {
+        state.search = ''; searchInput.value = ''; btnClearSearch.classList.add('hidden'); renderStages();
+      });
+
+      document.getElementById('btnResetFilters').addEventListener('click', () => {
+        state.track = 'all'; state.filter = 'all'; state.search = ''; searchInput.value = '';
+        btnClearSearch.classList.add('hidden');
+        updateFilterAndTrackButtons(); renderStages(); updateToggleAllLabel();
+      });
+
+      document.getElementById('btnToggleAll').addEventListener('click', () => {
+        const visible = CHECKLIST_DATA.filter(s => state.track === 'all' || s.track === state.track);
+        const allCollapsed = visible.every(s => Boolean(state.collapsed[s.id]));
+        visible.forEach(s => { state.collapsed[s.id] = !allCollapsed; });
+        saveState(); renderStages(); updateToggleAllLabel();
+      });
+
+      // Sekcje dolne
+      document.getElementById('btnToggleResources').addEventListener('click', () => {
+        document.getElementById('resourcesContent').classList.toggle('collapsed');
+        document.getElementById('resourcesChevron').classList.toggle('rotate-180');
+      });
+      document.getElementById('btnToggleSkipped').addEventListener('click', () => {
+        document.getElementById('skippedContent').classList.toggle('collapsed');
+        document.getElementById('skippedChevron').classList.toggle('rotate-180');
+      });
+      document.getElementById('btnDismissBanner').addEventListener('click', () => {
+        state.bannerDismissed = true;
+        document.getElementById('upgradeBanner').classList.add('hidden');
+        saveState();
+      });
+
+      // Motyw
+      document.getElementById('btnTheme').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        applyTheme(); saveState();
+      });
+
+      // Modal Ściągi
+      const cheatsModal = document.getElementById('cheatsModal');
+      document.getElementById('btnOpenCheats').addEventListener('click', () => {
+        renderCheatsTab(state.cheatTab || 'cloudmap');
+        cheatsModal.classList.remove('hidden');
+      });
+      document.getElementById('btnCloseCheats').addEventListener('click', () => cheatsModal.classList.add('hidden'));
+      cheatsModal.addEventListener('click', e => { if (e.target === cheatsModal) cheatsModal.classList.add('hidden'); });
+      cheatsModal.addEventListener('click', e => {
+        const t = e.target.closest('.cheat-tab');
+        if (t) renderCheatsTab(t.dataset.cheatTab);
+      });
+
+      // Modal Anki
+      const ankiModal = document.getElementById('ankiModal');
+      document.getElementById('btnOpenAnki').addEventListener('click', () => {
+        renderAnkiCards();
+        ankiModal.classList.remove('hidden');
+      });
+      document.getElementById('btnCloseAnki').addEventListener('click', () => ankiModal.classList.add('hidden'));
+      ankiModal.addEventListener('click', e => { if (e.target === ankiModal) ankiModal.classList.add('hidden'); });
+      document.getElementById('ankiForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const front = document.getElementById('ankiFront').value.trim();
+        const back = document.getElementById('ankiBack').value.trim();
+        const deck = document.getElementById('ankiDeck').value;
+        if (!front || !back) return;
+        state.ankiCards.unshift({ deck, front, back, createdAt: new Date().toISOString().slice(0, 10) });
+        document.getElementById('ankiFront').value = '';
+        document.getElementById('ankiBack').value = '';
+        saveState(); renderAnkiCards(); showToast('Dodano fiszkę!', 'success');
+      });
+      document.getElementById('ankiCardsList').addEventListener('click', e => {
+        const del = e.target.closest('button[data-anki-del]');
+        if (!del) return;
+        state.ankiCards.splice(Number(del.dataset.ankiDel), 1);
+        saveState(); renderAnkiCards();
+      });
+      document.getElementById('btnSeedAnki').addEventListener('click', () => {
+        const seeds = [
+          { deck: 'Diagnostyka NOC', front: 'Host nie odpowiada w monitoringu. Jaka jest bezpieczna kolejność pierwszej diagnozy?', back: 'Ustal zakres i czas; sprawdź alert z innego źródła; interfejs/IP/bramę i trasę; test usługi na właściwym porcie; logi i monitoring; zapisz dowody i eskaluj zgodnie z procedurą. Ping może być filtrowany.' },
+          { deck: 'Diagnostyka NOC', front: 'Connection refused vs connection timed out — co sugerują?', back: 'Refused: połączenie zostało aktywnie odrzucone (np. brak listenera lub firewall REJECT). Timeout: brak odpowiedzi w czasie (np. drop, routing, host down, filtr). To wskazówki, nie ostateczny dowód — sprawdź trasę, firewall i usługę.' },
+          { deck: 'Diagnostyka NOC', front: 'Ping działa, ale HTTPS nie. Co sprawdzasz?', back: 'DNS/rozwiązany adres, TCP 443 (nc/Test-NetConnection), TLS/certyfikat, reverse proxy/load balancer, logi aplikacji i Security Group/firewall. Ping potwierdza tylko odpowiedź ICMP, nie zdrowie aplikacji.' },
+          { deck: 'AWS i Terraform', front: 'Jak w nowym Terraform S3 backend włączyć state locking?', back: 'Użyć `use_lockfile = true` w konfiguracji S3 backendu oraz versioning i odpowiednich uprawnień bucketu. DynamoDB-based locking jest w aktualnej dokumentacji Terraform oznaczone jako deprecated.' }
+        ];
+        const existing = new Set(state.ankiCards.map(c => c.front));
+        let added = 0;
+        seeds.forEach(s => { if (!existing.has(s.front)) { state.ankiCards.push(s); added++; } });
+        saveState(); renderAnkiCards();
+        showToast(added ? `Dodano ${added} przykładowe fiszki!` : 'Przykłady już są na liście', 'info');
+      });
+      document.getElementById('btnExportAnkiCsv').addEventListener('click', () => {
+        if (!state.ankiCards.length) { showToast('Brak fiszek do eksportu', 'error'); return; }
+        const csvEsc = v => `"${String(v).replace(/"/g, '""')}"`;
+        const rows = state.ankiCards.map(c => `${csvEsc(c.front)};${csvEsc(c.back)};${csvEsc(c.deck.replace(/\s+/g, '_'))}`).join('\n');
+        const blob = new Blob(['\uFEFF' + rows], { type: 'text/csv;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = `moje-bledy-anki-${new Date().toISOString().slice(0, 10)}.csv`;
+        document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+        showToast('Wyeksportowano CSV (separator: średnik) dla Anki!', 'success');
+      });
+
+      // Eksport JSON
+      document.getElementById('btnExport').addEventListener('click', () => {
+        const payload = {
+          app: 'noc-cloud-roadmap-v5',
+          exportedAt: new Date().toISOString(),
+          checked: state.checked,
+          notes: state.notes,
+          collapsed: state.collapsed,
+          theme: state.theme,
+          ankiCards: state.ankiCards
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = `cloud-siec-postep-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+        showToast('Wyeksportowano postęp do JSON!', 'success');
+      });
+
+      // Import JSON (obsługuje eksporty starszych wersji)
+      document.getElementById('inputImport').addEventListener('change', e => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const p = JSON.parse(String(reader.result));
+            if (typeof p !== 'object' || !p || !p.checked) throw new Error('Zły format');
+            state.checked = p.checked || {};
+            state.notes = p.notes || {};
+            state.collapsed = { ...state.collapsed, ...(p.collapsed || {}) };
+            if (p.theme === 'light' || p.theme === 'dark') { state.theme = p.theme; applyTheme(); }
+            if (Array.isArray(p.ankiCards)) state.ankiCards = p.ankiCards;
+            saveState(); renderStages(); updateToggleAllLabel();
+            showToast('Zaimportowano postęp (zgodność ze starszymi wersjami v1–v5)!', 'success');
+          } catch (_) {
+            showToast('Błąd importu: nieprawidłowy plik JSON', 'error');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      // Reset
+      const resetModal = document.getElementById('resetModal');
+      document.getElementById('btnReset').addEventListener('click', () => resetModal.classList.remove('hidden'));
+      document.getElementById('btnCancelReset').addEventListener('click', () => resetModal.classList.add('hidden'));
+      resetModal.addEventListener('click', e => { if (e.target === resetModal) resetModal.classList.add('hidden'); });
+      document.getElementById('btnConfirmReset').addEventListener('click', () => {
+        state.checked = {}; state.notes = {}; state.openNotes = {}; state.ankiCards = [];
+        saveState(); resetModal.classList.add('hidden'); renderStages(); showToast('Zresetowano postęp', 'info');
+      });
+
+      // ESC zamyka modale
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          cheatsModal.classList.add('hidden');
+          ankiModal.classList.add('hidden');
+          resetModal.classList.add('hidden');
+        }
+      });
+    }
+
+    // Start
+    loadState();
+    applyTheme();
+    renderStagePills();
+    renderStaticSections();
+    updateFilterAndTrackButtons();
+    renderStages();
+    updateToggleAllLabel();
+    initEvents();
+  </script>
+</body>
+</html>
