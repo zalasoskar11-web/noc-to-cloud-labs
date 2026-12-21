@@ -12,6 +12,8 @@ I focus on understanding how technologies work, configuring real environments, i
 
 ## Learning Roadmap
 
+![Roadmap](roadmap.html)
+
 My learning path is divided into eight stages:
 
 | Stage | Subject | Status |
