@@ -12,7 +12,7 @@ I focus on understanding how technologies work, configuring real environments, i
 
 ## Learning Roadmap
 
-![Roadmap](roadmap.html)
+[View the interactive roadmap (in Polish)](https://zalasoskar11-web.github.io/noc-to-cloud-labs/roadmap.html)
 
 My learning path is divided into eight stages:
 
